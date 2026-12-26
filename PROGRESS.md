@@ -2,11 +2,11 @@
 
 > **連結來源對話框**：[建立特殊選才資訊與交叉查榜平台開發骨架](conversation://c2ea205b-ec8a-4e8c-930a-09d4cbd1408f)（ID: `c2ea205b-ec8a-4e8c-930a-09d4cbd1408f`）  
 > **專案本機路徑**：`c:\Users\user\OneDrive\Desktop\特殊選材平台`  
-> **主網站預覽網址**：`http://127.0.0.1:8000`  
-> **進度看板本機網址**：`http://127.0.0.1:8080`（支援同 Wi-Fi 手機區網掃 QR Code 觀看與即時存檔）  
+> **主網站 4G／5G 手機預覽網址（GitHub Pages・免金鑰靜態版）**：https://easonchuangtw.github.io/special-selection-hub/  
+> **主網站本機完整版（含 Supabase 連線）**：`http://127.0.0.1:8000`  
 > **進度看板 4G／5G 永久網址（GitHub Pages）**：https://easonchuangtw.github.io/special-selection-progress/  
-> **GitHub Repository**：https://github.com/EasonChuangTw/special-selection-progress  
-> **最後同步時間**：`2026-12-26 22:36 (UTC+8)`（同步至來源對話框第 193 步 + 完成 Phase 6 全數功能與 GitHub Pages 準備）
+> **進度看板本機網址**：`http://127.0.0.1:8080`（支援同 Wi-Fi 手機區網掃 QR Code 觀看與即時存檔）  
+> **最後同步時間**：`2026-12-27 00:23 (UTC+8)`（已完成全部 13 項發想優化清單，進入 Phase 7 最後 3 項）
 
 ---
 
@@ -14,10 +14,10 @@
 
 | 指標 | 目前狀態 |
 | :--- | :--- |
-| **整體完成率** | **89%**（31 / 35 項主階段任務已完成） |
-| **已完成階段** | Phase 1～Phase 6（6 / 7 階段完成） |
-| **剩餘主階段** | **Phase 7**：正式資料匯入（`public_links` / `brochures` / `cross_admissions`）與上架後認證設定 |
-| **互動待辦清單** | [backlog.json](file:///c:/Users/user/OneDrive/Desktop/%E7%89%B9%E6%AE%8A%E9%81%B8%E6%9D%90%E5%B9%B3%E5%8F%B0%E9%80%B2%E5%BA%A6/backlog.json)（已完成 10 項、剩餘 3 項延伸發想） |
+| **整體完成率** | **92%**（33 / 36 項主階段任務已完成） |
+| **已完成階段** | Phase 1～Phase 6（6 / 7 階段完成）＋ Phase 7 已完成 1 / 4 |
+| **剩餘主階段** | **Phase 7（剩 3 項）**：匯入真實歷年簡章、匯入正式交叉查榜資料、正式架站部署（Vercel／自訂網域＋Google Search Console＋SMTP／OAuth） |
+| **互動待辦清單** | [backlog.json](file:///c:/Users/user/OneDrive/Desktop/%E7%89%B9%E6%AE%8A%E9%81%B8%E6%9D%90%E5%B9%B3%E5%8F%B0%E9%80%B2%E5%BA%A6/backlog.json)（13 / 13 項已全數完工！） |
 | **GitHub Pages 發布** | 詳見 [DEPLOY_GITHUB_PAGES.md](file:///c:/Users/user/OneDrive/Desktop/%E7%89%B9%E6%AE%8A%E9%81%B8%E6%9D%90%E5%B9%B3%E5%8F%B0%E9%80%B2%E5%BA%A6/DEPLOY_GITHUB_PAGES.md)（免裝 Git 也能 2 分鐘上架） |
 
 ### 各階段進度一覽表
