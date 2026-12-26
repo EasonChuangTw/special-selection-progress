@@ -42,7 +42,25 @@
     "priority": "high",
     "status": "done",
     "source": "ai",
-    "note": "已完成！建立 web/js/csv-importer.js，支援拖曳上傳 CSV、下載 UTF-8 BOM 範本檔、匯入前欄位驗證預覽、官方核實勾選與批次 upsert 至 brochures / cross_admissions。"
+    "note": "已完成！建立 web/js/csv-importer.js，支援拖曳上傳 CSV、下載 UTF-8 BOM 範本檔、匯入前欄位驗證預覽、官方核實勾選與批次寫入 brochures / cross_admissions。"
+  },
+  {
+    "id": "idea-4",
+    "title": "學長姐面試考古題與備審經驗分享牆",
+    "category": "feature",
+    "priority": "medium",
+    "status": "done",
+    "source": "ai",
+    "note": "已完成！建立 web/js/community.js 與「趨勢與經驗」分頁，支援學群篩選、關鍵字搜尋、匿名投稿面試題目與心得及一鍵複製分享。"
+  },
+  {
+    "id": "idea-5",
+    "title": "歷年名額與錄取標準變化趨勢圖（落點分析）",
+    "category": "feature",
+    "priority": "medium",
+    "status": "done",
+    "source": "ai",
+    "note": "已完成！於「趨勢與經驗」視覺化呈現 113～116 學年度各學群名額與審查比重變化，並提供互動式夢幻／目標／安全落點區間分析。"
   },
   {
     "id": "idea-6",
@@ -81,6 +99,15 @@
     "note": "已完成！登入表單新增「忘記密碼？」寄送 Supabase 重設密碼信功能，頁尾補上學生證私有加密儲存與定期銷毀原圖聲明。"
   },
   {
+    "id": "mod-4",
+    "title": "公開連結區顯示「爬蟲最後更新時間」",
+    "category": "modify",
+    "priority": "low",
+    "status": "done",
+    "source": "ai",
+    "note": "已完成！scraper/sync_public_links.py 自動產出 data/links-meta.json，主網站公開連結區即時顯示「最後抓取時間」（同時支援 Supabase 與靜態手機版）。"
+  },
+  {
     "id": "mod-5",
     "title": "補齊 SEO Meta、Favicon 與 LINE／Discord 分享預覽卡（Open Graph）＋全站 Icon 美化",
     "category": "launch",
@@ -88,32 +115,5 @@
     "status": "done",
     "source": "ai",
     "note": "已完成！打造專屬漸層品牌 SVG Logo／Favicon（主網站與進度看板各一），升級導覽列為 Phosphor Duotone 彩色圖示，並補齊 Open Graph 與 SEO Meta。"
-  },
-  {
-    "id": "idea-4",
-    "title": "學長姐面試考古題與備審經驗分享牆",
-    "category": "feature",
-    "priority": "medium",
-    "status": "idea",
-    "source": "ai",
-    "note": "按校系整理歷屆面試問題、上機考題型、書審準備重點與錄取心得，可開放匿名投稿並由管理員審核上架。"
-  },
-  {
-    "id": "idea-5",
-    "title": "歷年名額與錄取標準變化趨勢圖（落點分析）",
-    "category": "feature",
-    "priority": "medium",
-    "status": "idea",
-    "source": "ai",
-    "note": "用圖表比較同校系 113～116 學年度的招生名額、審查比重與最低錄取門檻變化，幫助學生區分夢幻／目標／安全志願。"
-  },
-  {
-    "id": "mod-4",
-    "title": "公開連結區顯示「爬蟲最後更新時間」",
-    "category": "modify",
-    "priority": "low",
-    "status": "idea",
-    "source": "ai",
-    "note": "關鍵字分類與搜尋已由來源對話框完成；可再補上顯示 data/special_links.csv 的檔案最後抓取時間。"
   }
 ]
