@@ -389,14 +389,17 @@
                     </div>
                 </div>
 
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
-                    <div class="font-bold text-slate-900 flex items-center gap-1.5">
-                        <i class="ph-fill ph-globe text-indigo-600"></i> 方式二：出門在外用 4G / 5G 也能看
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5 text-xs">
+                    <div class="font-bold text-emerald-900 flex items-center gap-1.5">
+                        <i class="ph-fill ph-globe text-emerald-600"></i> 方式二：出門在外用 4G / 5G 永久觀看（GitHub Pages 已上線！）
                     </div>
-                    <div class="space-y-1.5 text-slate-600 leading-relaxed">
-                        <p><strong>A. 臨時公開 HTTPS 網址（免註冊、直接寫回電腦）</strong>：本機啟動 <code>node server.mjs</code> 後，再開一個終端機執行：</p>
-                        <pre class="bg-slate-900 text-emerald-300 px-3 py-2 rounded-xl font-mono text-[11px] overflow-x-auto">cloudflared tunnel --url http://127.0.0.1:8080</pre>
-                        <p><strong>B. 永久免費雲端網址（GitHub Pages / Vercel）</strong>：把本資料夾推送到 GitHub 並開啟 Pages，手機隨時隨地可開啟查看進度。</p>
+                    <div class="space-y-2 text-slate-700 leading-relaxed">
+                        <p>電腦關機也能隨時打開查看最新進度，建議在手機瀏覽器打開後按「加入主畫面」：</p>
+                        <a href="https://easonchuangtw.github.io/special-selection-progress/" target="_blank" rel="noopener noreferrer"
+                           class="block px-3 py-2 rounded-xl bg-white border border-emerald-200 font-mono text-[11px] text-emerald-800 hover:bg-emerald-50 break-all transition">
+                            https://easonchuangtw.github.io/special-selection-progress/
+                        </a>
+                        <p class="text-[11px] text-slate-500">若要從外網直接寫回電腦的 <code>backlog.json</code>，亦可在本機執行 <code>cloudflared tunnel --url http://127.0.0.1:8080</code>。</p>
                     </div>
                 </div>
 
