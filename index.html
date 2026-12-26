@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特殊選才平台 — 開發進度與待製作清單</title>
+    <meta name="description" content="特殊選才資訊與交叉查榜平台開發進度看板，支援手機觀看、跨對話框同步與待製作／修改清單管理。">
+    <meta name="theme-color" content="#4338ca">
+    <meta property="og:title" content="特殊選才平台 — 開發進度與功能規劃看板">
+    <meta property="og:description" content="追蹤特殊選才平台開發階段完成率、功能待辦與修改紀錄。">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #f6f8fc;
+            background-image:
+                radial-gradient(circle at 10% 0%, rgba(99, 102, 241, 0.07), transparent 36%),
+                radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.06), transparent 34%);
+            color: #0f172a;
+        }
+        .fade-in {
+            animation: fadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- 頂部連結對話框狀態列 -->
+    <div class="bg-slate-950 text-slate-300 text-xs py-2.5 px-4 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    已連結來源對話框
+                </span>
+                <span id="top-conv-title" class="text-slate-200 font-medium">載入中...</span>
+                <code id="top-conv-id" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[11px]"></code>
+                <span id="storage-mode-badge" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px] border border-slate-700"></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="top-sync-time" class="text-slate-400 hidden sm:inline"></span>
+                <button onclick="triggerLiveSync()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition inline-flex items-center gap-1">
+                    <i class="ph ph-arrows-clockwise"></i> 即時同步
+                </button>
+                <button onclick="openPhoneModal()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/30 transition inline-flex items-center gap-1 font-semibold">
+                    <i class="ph-bold ph-device-mobile"></i> 手機觀看
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主導覽列 -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl shadow-md shadow-indigo-500/20 shrink-0 overflow-hidden ring-1 ring-indigo-500/20">
+                    <img src="./favicon.svg" alt="進度看板 Logo" class="w-full h-full object-cover">
+                </div>
+                <div class="min-w-0">
+                    <h1 id="project-name" class="text-sm sm:text-lg font-bold text-slate-900 leading-tight truncate">特殊選才資訊與交叉查榜平台</h1>
+                    <p id="project-subtitle" class="text-[11px] sm:text-xs text-slate-500 truncate">Special Selection Hub · 開發進度與功能規劃看板</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="openPhoneModal()" class="whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200/80 transition inline-flex items-center gap-1.5">
+                    <i class="ph-bold ph-qr-code"></i> 手機 QR
+                </button>
+                <button onclick="setView('backlog'); focusNewBacklogInput();" class="whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition inline-flex items-center gap-1.5">
+                    <i class="ph-bold ph-plus"></i> 新增待製作／修改項目
+                </button>
+                <a id="preview-link" href="http://127.0.0.1:8000" target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200/80 transition">
+                    <i class="ph-bold ph-arrow-square-out"></i> 開啟主網站
+                </a>
+                <button onclick="resetLocalChecks()" id="reset-btn" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition">
+                    重設階段勾選
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容 -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- Hero 總覽進度卡 -->
+        <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl shadow-indigo-950/10 border border-slate-800">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-medium border border-white/10">
+                        <i class="ph-fill ph-sparkle text-amber-300"></i>
+                        已同步來源對話框最新動態
+                    </div>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">專案整體完成度 <span id="overall-pct" class="text-sky-300">0%</span></h2>
+                        <p id="latest-milestone" class="text-sm text-slate-300 mt-2 leading-relaxed"></p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                            <div id="overall-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
+                            <span id="overall-counts">已完成 0 / 0 項任務</span>
+                            <span id="live-sync-badge"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                        <div class="text-xs text-slate-400">已完成階段</div>
+                        <div id="kpi-phases" class="text-2xl font-extrabold mt-1 text-emerald-300">0 / 6</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                        <div class="text-xs text-slate-400">已完成任務</div>
+                        <div id="kpi-done" class="text-2xl font-extrabold mt-1 text-sky-300">0</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                        <div class="text-xs text-slate-400">進行中任務</div>
+                        <div id="kpi-active" class="text-2xl font-extrabold mt-1 text-amber-300">0</div>
+                    </div>
+                    <div onclick="setView('backlog')" class="rounded-2xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 p-4 cursor-pointer transition">
+                        <div class="text-xs text-indigo-200 flex items-center justify-between">
+                            <span>待製作／修改筆記</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </div>
+                        <div id="kpi-backlog" class="text-2xl font-extrabold mt-1 text-white">0 項</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 檢視切換與篩選列 -->
+        <section class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex flex-wrap p-1 rounded-xl bg-white border border-slate-200 shadow-sm gap-0.5">
+                <button onclick="setView('phases')" id="view-btn-phases" class="view-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5">
+                    <i class="ph-duotone ph-list-checks text-base"></i> 階段進度表
+                </button>
+                <button onclick="setView('backlog')" id="view-btn-backlog" class="view-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5">
+                    <i class="ph-duotone ph-note-pencil text-base"></i>
+                    <span>待製作與修改清單</span>
+                    <span id="backlog-tab-count" class="px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-100 text-indigo-700 font-bold">0</span>
+                </button>
+                <button onclick="setView('timeline')" id="view-btn-timeline" class="view-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5">
+                    <i class="ph-duotone ph-clock-counter-clockwise text-base"></i> 對話框同步紀錄
+                </button>
+                <button onclick="setView('compliance')" id="view-btn-compliance" class="view-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5">
+                    <i class="ph-duotone ph-shield-check text-base"></i> AGENTS.md 安全檢核
+                </button>
+            </div>
+
+            <div id="status-filter-bar" class="flex flex-wrap items-center gap-1.5">
+                <button onclick="setStatusFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">全部任務</button>
+                <button onclick="setStatusFilter('done')" data-filter="done" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">已完成</button>
+                <button onclick="setStatusFilter('in_progress')" data-filter="in_progress" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">進行中</button>
+                <button onclick="setStatusFilter('pending')" data-filter="pending" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">待辦</button>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 檢視 1：階段進度表                                               -->
+        <!-- =============================================================== -->
+        <section id="view-phases" class="space-y-4 fade-in"></section>
+
+        <!-- =============================================================== -->
+        <!-- 檢視 2：可自由編輯的「待製作與修改清單」                          -->
+        <!-- =============================================================== -->
+        <section id="view-backlog" class="hidden space-y-5 fade-in">
+            <!-- 新增 / 編輯表單卡片 -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 id="backlog-form-heading" class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i class="ph-duotone ph-note-pencil text-indigo-600 text-xl"></i>
+                            寫下「再來要製作什麼」或「哪裡需要修改」
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            你可以自由新增想法、編輯或刪除 AI 幫你發想的建議，所有修改會自動存檔（本機伺服器模式會同步寫入 <code>backlog.json</code>）。
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="copyAsDevPrompt()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-magic-wand"></i> 複製成開發指令
+                        </button>
+                        <button type="button" onclick="exportBacklogMarkdown()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-download-simple"></i> 匯出 Markdown
+                        </button>
+                    </div>
+                </div>
+
+                <form id="backlog-form" onsubmit="handleBacklogSubmit(event)" class="space-y-3">
+                    <input type="hidden" id="backlog-edit-id" value="">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <div class="md:col-span-6">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">想製作的功能或修改項目 *</label>
+                            <input type="text" id="backlog-title-input" required placeholder="例如：加入各校系面試日程倒數、修正手機版字體大小..."
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">分類</label>
+                            <select id="backlog-category-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                                <option value="feature">新功能開發</option>
+                                <option value="modify">版面／功能修改</option>
+                                <option value="data">資料與爬蟲</option>
+                                <option value="launch">上架與安全</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">優先級</label>
+                            <select id="backlog-priority-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                                <option value="high">高（P0）</option>
+                                <option value="medium" selected>中（P1）</option>
+                                <option value="low">低（P2）</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">狀態</label>
+                            <select id="backlog-status-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                                <option value="planned">準備製作</option>
+                                <option value="idea">待評估發想</option>
+                                <option value="doing">修改／製作中</option>
+                                <option value="done">已完成</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">詳細想法、修改位置或備註（選填）</label>
+                        <textarea id="backlog-note-input" rows="2" placeholder="寫下期望的操作方式、要修改哪一頁，或任何備忘細節..."
+                                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <button type="submit" id="backlog-submit-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+                                <i class="ph-bold ph-plus-circle"></i> 加入清單
+                            </button>
+                            <button type="button" id="backlog-cancel-edit-btn" onclick="cancelBacklogEdit()" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                                取消編輯
+                            </button>
+                        </div>
+                        <button type="button" onclick="resetBacklogToDefault()" class="text-xs text-slate-400 hover:text-rose-600 transition">
+                            還原預設 AI 建議清單
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 清單篩選條 -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="setBacklogCategoryFilter('all')" data-bcat="all" class="bcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">全部分類</button>
+                    <button onclick="setBacklogCategoryFilter('feature')" data-bcat="feature" class="bcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">新功能開發</button>
+                    <button onclick="setBacklogCategoryFilter('modify')" data-bcat="modify" class="bcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">版面／功能修改</button>
+                    <button onclick="setBacklogCategoryFilter('data')" data-bcat="data" class="bcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">資料與爬蟲</button>
+                    <button onclick="setBacklogCategoryFilter('launch')" data-bcat="launch" class="bcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">上架與安全</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="backlog-source-filter" onchange="renderBacklog()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium">
+                        <option value="all">全部來源（我寫的＋AI 建議）</option>
+                        <option value="user">僅看我自己寫的</option>
+                        <option value="ai">僅看 AI 建議發想</option>
+                    </select>
+                    <select id="backlog-status-filter" onchange="renderBacklog()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium">
+                        <option value="active">未完成項目</option>
+                        <option value="all">全部狀態</option>
+                        <option value="planned">準備製作</option>
+                        <option value="doing">修改／製作中</option>
+                        <option value="idea">待評估發想</option>
+                        <option value="done">已完成</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 清單卡片區 -->
+            <div id="backlog-list" class="space-y-3"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 檢視 3：來源對話框同步時間軸                                      -->
+        <!-- =============================================================== -->
+        <section id="view-timeline" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm fade-in space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <div class="text-slate-500 mb-1">來源對話框</div>
+                    <div id="info-conv-title" class="font-semibold text-slate-800"></div>
+                    <div id="info-conv-steps" class="text-slate-500 mt-1"></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <div class="text-slate-500 mb-1">專案程式碼資料夾</div>
+                    <div id="info-project-path" class="font-mono text-[11px] text-slate-800 break-all"></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <div class="text-slate-500 mb-1">同步狀態</div>
+                    <div id="info-live-status" class="text-slate-700 font-medium"></div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="ph-duotone ph-clock-counter-clockwise text-indigo-600 text-xl"></i>
+                    來源對話框關鍵進度時間軸
+                </h3>
+                <ol id="timeline-list" class="relative border-l-2 border-indigo-100 ml-3 space-y-5"></ol>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 檢視 4：AGENTS.md 安全與規範檢核                                  -->
+        <!-- =============================================================== -->
+        <section id="view-compliance" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm fade-in">
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                <i class="ph-duotone ph-shield-check text-emerald-600 text-xl"></i>
+                AGENTS.md 開發與個資安全規範檢核
+            </h3>
+            <p class="text-xs text-slate-500 mb-5">對應專案根目錄 AGENTS.md 的模組分工、爬蟲風格、個資禁區與權限防線。</p>
+            <div id="compliance-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200/80 bg-white/70 py-4 px-4 text-center text-xs text-slate-500">
+        特殊選才資訊與交叉查榜平台 · 開發進度與功能規劃看板（支援網頁內直接編輯待辦、匯出 Markdown 與複製成開發指令）
+    </footer>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- 手機觀看與 QR Code 連線彈窗 -->
+    <div id="phone-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closePhoneModal()">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 fade-in">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-sm z-10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                        <i class="ph-bold ph-device-mobile text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base leading-tight">用手機查看與編輯進度看板</h3>
+                        <p class="text-[11px] text-slate-500">掃描 QR Code 立即連線，手機與電腦即時同步</p>
+                    </div>
+                </div>
+                <button onclick="closePhoneModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200/80 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-sky-900 flex items-center gap-1.5">
+                            <i class="ph-fill ph-wifi-high text-sky-600"></i> 方式一：同 Wi-Fi 掃碼直連（最快・可直接存檔）
+                        </span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div id="phone-qr-box" class="w-36 h-36 bg-white rounded-2xl border border-sky-200 p-2 flex items-center justify-center shrink-0 shadow-xs">
+                            <span class="text-[11px] text-slate-400 text-center">偵測區網位址中...</span>
+                        </div>
+                        <div class="space-y-2 flex-1 min-w-0 w-full">
+                            <div class="text-xs text-slate-600">手機連上與電腦<strong>同一個 Wi-Fi</strong>，用相機掃描左方 QR Code 或輸入網址：</div>
+                            <div class="flex items-center gap-1.5">
+                                <input id="phone-lan-url" type="text" readonly value="請以 node server.mjs 啟動"
+                                    class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white font-mono text-xs text-slate-800">
+                                <button onclick="copyPhoneUrl()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shrink-0 transition">
+                                    複製
+                                </button>
+                            </div>
+                            <div id="phone-extra-urls" class="text-[11px] text-slate-500 space-y-0.5"></div>
+                            <div class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5">
+                                若手機打不開：請確認手機與電腦連同一 Wi-Fi，並於 Windows 防火牆允許 Node.js 私人網路存取。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                    <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                        <i class="ph-fill ph-globe text-indigo-600"></i> 方式二：出門在外用 4G / 5G 也能看
+                    </div>
+                    <div class="space-y-1.5 text-slate-600 leading-relaxed">
+                        <p><strong>A. 臨時公開 HTTPS 網址（免註冊、直接寫回電腦）</strong>：本機啟動 <code>node server.mjs</code> 後，再開一個終端機執行：</p>
+                        <pre class="bg-slate-900 text-emerald-300 px-3 py-2 rounded-xl font-mono text-[11px] overflow-x-auto">cloudflared tunnel --url http://127.0.0.1:8080</pre>
+                        <p><strong>B. 永久免費雲端網址（GitHub Pages / Vercel）</strong>：把本資料夾推送到 GitHub 並開啟 Pages，手機隨時隨地可開啟查看進度。</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2">
+                    <button onclick="copySyncPrompt()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                        複製對話框同步指令
+                    </button>
+                    <button onclick="closePhoneModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                        我知道了
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./progress-data.js"></script>
+    <script src="./live-sync.js" onerror="window.LIVE_SYNC = null"></script>
+    <script>
+        const OVERRIDE_KEY = "special_selection_progress_overrides_v1";
+        const BACKLOG_KEY = "special_selection_backlog_items_v1";
+
+        let currentView = "phases";
+        let currentFilter = "all";
+        let backlogCategoryFilter = "all";
+        let serverSyncAvailable = false;
+        let localOverrides = loadJson(OVERRIDE_KEY, {});
+        let backlogItems = [];
+
+        function loadJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function saveJson(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch {}
+        }
+
+        async function initBacklogStorage() {
+            const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+            if (isHttp) {
+                try {
+                    const res = await fetch("/api/backlog", { cache: "no-store" });
+                    if (res.ok) {
+                        const data = await res.json();
+                        serverSyncAvailable = true;
+                        if (Array.isArray(data.items) && data.items.length > 0) {
+                            backlogItems = data.items;
+                            saveJson(BACKLOG_KEY, backlogItems);
+                            updateStorageBadge();
+                            return;
+                        }
+                    }
+                } catch {
+                    serverSyncAvailable = false;
+                }
+            }
+
+            // 靜態託管（GitHub Pages / Vercel）時，先讀取專案最新同步的 ./backlog.json（除非本機有手動編輯過）
+            const cached = loadJson(BACKLOG_KEY, null);
+            if (Array.isArray(cached) && cached.length > 0) {
+                backlogItems = cached;
+            } else if (isHttp) {
+                try {
+                    const staticRes = await fetch("./backlog.json", { cache: "no-store" });
+                    if (staticRes.ok) {
+                        const staticItems = await staticRes.json();
+                        if (Array.isArray(staticItems) && staticItems.length > 0) {
+                            backlogItems = staticItems;
+                            saveJson(BACKLOG_KEY, backlogItems);
+                            updateStorageBadge();
+                            return;
+                        }
+                    }
+                } catch {}
+            }
+
+            if (backlogItems.length === 0) {
+                backlogItems = (window.PROGRESS_DATA.defaultBacklog || []).map(item => ({ ...item }));
+                saveJson(BACKLOG_KEY, backlogItems);
+            }
+            updateStorageBadge();
+        }
+
+        async function persistBacklog() {
+            saveJson(BACKLOG_KEY, backlogItems);
+            if (serverSyncAvailable) {
+                try {
+                    await fetch("/api/backlog", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ items: backlogItems })
+                    });
+                } catch {
+                    showToast("已暫存至瀏覽器（本機檔案寫入失敗）");
+                }
+            }
+        }
+
+        function updateStorageBadge() {
+            const el = document.getElementById("storage-mode-badge");
+            if (!el) return;
+            if (serverSyncAvailable) {
+                el.textContent = "自動存檔：backlog.json";
+                el.className = "px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[11px] border border-indigo-400/30";
+            } else if (window.location.hostname.endsWith("github.io") || window.location.protocol === "https:") {
+                el.textContent = "雲端靜態版（4G 手機可看）";
+                el.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[11px] border border-emerald-400/30";
+            } else {
+                el.textContent = "本機瀏覽器儲存";
+                el.className = "px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px] border border-slate-700";
+            }
+        }
+
+        function getEffectiveStatus(task) {
+            return localOverrides[task.id] || task.status;
+        }
+
+        function toggleTaskCheck(taskId, originalStatus) {
+            const current = localOverrides[taskId] || originalStatus;
+            const next = current === "done" ? (originalStatus === "done" ? "pending" : originalStatus) : "done";
+            if (next === originalStatus) {
+                delete localOverrides[taskId];
+            } else {
+                localOverrides[taskId] = next;
+            }
+            saveJson(OVERRIDE_KEY, localOverrides);
+            renderAll();
+        }
+
+        function resetLocalChecks() {
+            localOverrides = {};
+            saveJson(OVERRIDE_KEY, localOverrides);
+            renderAll();
+            showToast("已還原為來源對話框的同步狀態");
+        }
+
+        function escapeHtml(text) {
+            return String(text ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function statusBadge(status) {
+            if (status === "done") {
+                return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="ph-fill ph-check-circle"></i> 已完成</span>';
+            }
+            if (status === "in_progress" || status === "doing") {
+                return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200"><i class="ph-fill ph-hourglass-medium"></i> 進行中</span>';
+            }
+            if (status === "planned") {
+                return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200"><i class="ph-fill ph-flag"></i> 準備製作</span>';
+            }
+            if (status === "idea") {
+                return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200"><i class="ph-fill ph-lightbulb"></i> 待評估發想</span>';
+            }
+            return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200"><i class="ph ph-circle"></i> 待辦</span>';
+        }
+
+        function categoryBadge(cat) {
+            const map = {
+                feature: ["新功能開發", "bg-violet-50 text-violet-700 border-violet-200"],
+                modify: ["版面／功能修改", "bg-amber-50 text-amber-700 border-amber-200"],
+                data: ["資料與爬蟲", "bg-cyan-50 text-cyan-700 border-cyan-200"],
+                launch: ["上架與安全", "bg-rose-50 text-rose-700 border-rose-200"]
+            };
+            const [label, cls] = map[cat] || ["一般", "bg-slate-100 text-slate-600 border-slate-200"];
+            return `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${cls}">${label}</span>`;
+        }
+
+        function priorityBadge(p) {
+            if (p === "high") return '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-700">高 P0</span>';
+            if (p === "medium") return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-800">中 P1</span>';
+            return '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">低 P2</span>';
+        }
+
+        function setView(view) {
+            currentView = view;
+            ["phases", "backlog", "timeline", "compliance"].forEach(v => {
+                const sec = document.getElementById(`view-${v}`);
+                const btn = document.getElementById(`view-btn-${v}`);
+                const active = v === view;
+                sec.classList.toggle("hidden", !active);
+                btn.className = active
+                    ? "view-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition inline-flex items-center gap-1.5"
+                    : "view-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition inline-flex items-center gap-1.5";
+            });
+            const badge = document.getElementById("backlog-tab-count");
+            if (badge) {
+                badge.className = view === "backlog"
+                    ? "px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-bold"
+                    : "px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-100 text-indigo-700 font-bold";
+            }
+            document.getElementById("status-filter-bar").classList.toggle("hidden", view !== "phases");
+        }
+
+        function focusNewBacklogInput() {
+            setTimeout(() => {
+                const el = document.getElementById("backlog-title-input");
+                if (el) el.focus();
+            }, 60);
+        }
+
+        function setStatusFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                const active = btn.dataset.filter === filter;
+                btn.className = active
+                    ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-slate-900 text-white border-slate-900 transition"
+                    : "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition";
+            });
+            renderPhases();
+        }
+
+        function setBacklogCategoryFilter(cat) {
+            backlogCategoryFilter = cat;
+            document.querySelectorAll(".bcat-btn").forEach(btn => {
+                const active = btn.dataset.bcat === cat;
+                btn.className = active
+                    ? "bcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-slate-900 text-white border-slate-900 transition"
+                    : "bcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition";
+            });
+            renderBacklog();
+        }
+
+        async function handleBacklogSubmit(event) {
+            event.preventDefault();
+            const editId = document.getElementById("backlog-edit-id").value.trim();
+            const title = document.getElementById("backlog-title-input").value.trim();
+            const category = document.getElementById("backlog-category-input").value;
+            const priority = document.getElementById("backlog-priority-input").value;
+            const status = document.getElementById("backlog-status-input").value;
+            const note = document.getElementById("backlog-note-input").value.trim();
+
+            if (!title) return;
+
+            if (editId) {
+                const idx = backlogItems.findIndex(item => item.id === editId);
+                if (idx >= 0) {
+                    backlogItems[idx] = {
+                        ...backlogItems[idx],
+                        title,
+                        category,
+                        priority,
+                        status,
+                        note
+                    };
+                }
+                cancelBacklogEdit();
+                showToast("已更新項目內容");
+            } else {
+                backlogItems.unshift({
+                    id: "user-" + Date.now(),
+                    title,
+                    category,
+                    priority,
+                    status,
+                    source: "user",
+                    note
+                });
+                document.getElementById("backlog-form").reset();
+                document.getElementById("backlog-priority-input").value = "medium";
+                document.getElementById("backlog-status-input").value = "planned";
+                showToast("已加入待製作／修改清單");
+            }
+
+            await persistBacklog();
+            renderAll();
+        }
+
+        function startEditBacklog(id) {
+            const item = backlogItems.find(x => x.id === id);
+            if (!item) return;
+            document.getElementById("backlog-edit-id").value = item.id;
+            document.getElementById("backlog-title-input").value = item.title;
+            document.getElementById("backlog-category-input").value = item.category;
+            document.getElementById("backlog-priority-input").value = item.priority;
+            document.getElementById("backlog-status-input").value = item.status;
+            document.getElementById("backlog-note-input").value = item.note || "";
+            document.getElementById("backlog-form-heading").innerHTML = '<i class="ph-duotone ph-pencil-simple text-amber-600 text-xl"></i> 正在編輯項目';
+            document.getElementById("backlog-submit-btn").innerHTML = '<i class="ph-bold ph-floppy-disk"></i> 儲存修改';
+            document.getElementById("backlog-cancel-edit-btn").classList.remove("hidden");
+            document.getElementById("backlog-title-input").focus();
+            window.scrollTo({ top: 180, behavior: "smooth" });
+        }
+
+        function cancelBacklogEdit() {
+            document.getElementById("backlog-edit-id").value = "";
+            document.getElementById("backlog-form").reset();
+            document.getElementById("backlog-priority-input").value = "medium";
+            document.getElementById("backlog-status-input").value = "planned";
+            document.getElementById("backlog-form-heading").innerHTML = '<i class="ph-duotone ph-note-pencil text-indigo-600 text-xl"></i> 寫下「再來要製作什麼」或「哪裡需要修改」';
+            document.getElementById("backlog-submit-btn").innerHTML = '<i class="ph-bold ph-plus-circle"></i> 加入清單';
+            document.getElementById("backlog-cancel-edit-btn").classList.add("hidden");
+        }
+
+        async function toggleBacklogDone(id) {
+            const item = backlogItems.find(x => x.id === id);
+            if (!item) return;
+            item.status = item.status === "done" ? "planned" : "done";
+            await persistBacklog();
+            renderAll();
+        }
+
+        async function deleteBacklogItem(id) {
+            backlogItems = backlogItems.filter(x => x.id !== id);
+            if (document.getElementById("backlog-edit-id").value === id) {
+                cancelBacklogEdit();
+            }
+            await persistBacklog();
+            renderAll();
+            showToast("已刪除該項目");
+        }
+
+        async function resetBacklogToDefault() {
+            backlogItems = (window.PROGRESS_DATA.defaultBacklog || []).map(item => ({ ...item }));
+            cancelBacklogEdit();
+            await persistBacklog();
+            renderAll();
+            showToast("已還原為預設建議清單");
+        }
+
+        function copyAsDevPrompt() {
+            const active = backlogItems.filter(x => x.status !== "done");
+            if (active.length === 0) {
+                showToast("目前沒有未完成的待製作項目");
+                return;
+            }
+            const lines = [
+                "請幫我依以下優先順序，繼續開發與修改「特殊選才資訊與交叉查榜平台」：",
+                ""
+            ];
+            const priorityOrder = { high: 0, medium: 1, low: 2 };
+            const sorted = [...active].sort((a, b) => (priorityOrder[a.priority] ?? 9) - (priorityOrder[b.priority] ?? 9));
+            sorted.forEach((item, idx) => {
+                const pLabel = item.priority === "high" ? "高 P0" : item.priority === "medium" ? "中 P1" : "低 P2";
+                lines.push(`${idx + 1}. [${pLabel}] ${item.title}`);
+                if (item.note) lines.push(`   - 說明：${item.note}`);
+            });
+            const text = lines.join("\n");
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(`已複製 ${sorted.length} 項清單為開發指令，可直接貼到主專案對話框！`);
+                }).catch(() => showToast("複製失敗，請改用「匯出 Markdown」"));
+            } else {
+                showToast("此環境不支援自動複製，請改用「匯出 Markdown」");
+            }
+        }
+
+        function exportBacklogMarkdown() {
+            const lines = ["# 特殊選才平台 — 待製作功能與修改清單", ""];
+            backlogItems.forEach(item => {
+                const check = item.status === "done" ? "x" : " ";
+                const p = item.priority === "high" ? "P0" : item.priority === "medium" ? "P1" : "P2";
+                lines.push(`- [${check}] [${p}] **${item.title}**${item.note ? ` — ${item.note}` : ""}`);
+            });
+            const blob = new Blob([lines.join("\n") + "\n"], { type: "text/markdown;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "special-selection-backlog.md";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("已下載 special-selection-backlog.md");
+        }
+
+        function renderHeaderAndStats() {
+            const data = window.PROGRESS_DATA;
+            const live = window.LIVE_SYNC;
+
+            document.getElementById("project-name").textContent = data.project.name;
+            document.getElementById("project-subtitle").textContent = data.project.subtitle;
+            document.getElementById("preview-link").href = data.project.previewUrl;
+            document.getElementById("top-conv-title").textContent = data.linkedConversation.title;
+            document.getElementById("top-conv-id").textContent = data.linkedConversation.id.slice(0, 8) + "…";
+            document.getElementById("top-sync-time").textContent = "同步時間：" + (live?.syncedAt || data.project.lastSyncedAt);
+            document.getElementById("latest-milestone").textContent = data.linkedConversation.latestMilestone;
+
+            document.getElementById("info-conv-title").textContent = data.linkedConversation.title;
+            const stepCount = live?.transcriptSteps || data.linkedConversation.totalSteps;
+            document.getElementById("info-conv-steps").textContent = `ID：${data.linkedConversation.id}（累計 ${stepCount} 步）`;
+            document.getElementById("info-project-path").textContent = data.project.projectPath;
+
+            if (live) {
+                document.getElementById("info-live-status").innerHTML =
+                    `<span class="text-emerald-700">已由 sync-progress.mjs 掃描</span> · CSV ${live.csvRows ?? "?"} 筆 · .env ${live.hasEnv ? "已建立" : "未建立"}`;
+                document.getElementById("live-sync-badge").textContent = `本機掃描：${live.syncedAt}`;
+            } else {
+                document.getElementById("info-live-status").textContent =
+                    `已連結來源對話框快照（${data.project.lastSyncedAt}）`;
+                document.getElementById("live-sync-badge").textContent = `來源對話框最後更新：${data.project.lastSyncedAt}`;
+            }
+
+            let totalTasks = 0;
+            let doneTasks = 0;
+            let activeTasks = 0;
+            let donePhases = 0;
+
+            data.phases.forEach(phase => {
+                let phaseDone = 0;
+                phase.tasks.forEach(t => {
+                    totalTasks++;
+                    const st = getEffectiveStatus(t);
+                    if (st === "done") { doneTasks++; phaseDone++; }
+                    else if (st === "in_progress") activeTasks++;
+                });
+                if (phaseDone === phase.tasks.length && phase.tasks.length > 0) donePhases++;
+            });
+
+            const openBacklogCount = backlogItems.filter(x => x.status !== "done").length;
+            const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+            document.getElementById("overall-pct").textContent = `${pct}%`;
+            document.getElementById("overall-bar").style.width = `${pct}%`;
+            document.getElementById("overall-counts").textContent = `已完成 ${doneTasks} / ${totalTasks} 項主階段任務`;
+            document.getElementById("kpi-phases").textContent = `${donePhases} / ${data.phases.length}`;
+            document.getElementById("kpi-done").textContent = String(doneTasks);
+            document.getElementById("kpi-active").textContent = String(activeTasks);
+            document.getElementById("kpi-backlog").textContent = `${openBacklogCount} 項`;
+            document.getElementById("backlog-tab-count").textContent = String(openBacklogCount);
+
+            const hasOverrides = Object.keys(localOverrides).length > 0;
+            document.getElementById("reset-btn").classList.toggle("hidden", !hasOverrides);
+        }
+
+        function renderPhases() {
+            const container = document.getElementById("view-phases");
+            const phases = window.PROGRESS_DATA.phases;
+            const cardsHtml = phases.map(phase => {
+                const doneCount = phase.tasks.filter(t => getEffectiveStatus(t) === "done").length;
+                const totalCount = phase.tasks.length;
+                const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+                const phaseEffectiveStatus =
+                    doneCount === totalCount ? "done" : (doneCount > 0 || phase.status === "in_progress" ? "in_progress" : "pending");
+
+                const visibleTasks = phase.tasks.filter(t => {
+                    const st = getEffectiveStatus(t);
+                    if (currentFilter === "all") return true;
+                    return st === currentFilter;
+                });
+
+                if (visibleTasks.length === 0) return "";
+
+                const deliverablesHtml = (phase.deliverables || []).map(d =>
+                    `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px] border border-slate-200/70">${escapeHtml(d)}</span>`
+                ).join("");
+
+                const tasksHtml = visibleTasks.map(task => {
+                    const st = getEffectiveStatus(task);
+                    const checked = st === "done";
+                    const isOverridden = Boolean(localOverrides[task.id]);
+                    return `
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl border ${checked ? "bg-slate-50/70 border-slate-200/80" : "bg-white border-slate-200 hover:border-indigo-300"} cursor-pointer transition">
+                            <input type="checkbox" ${checked ? "checked" : ""}
+                                   onchange="toggleTaskCheck('${escapeHtml(task.id)}', '${escapeHtml(task.status)}')"
+                                   class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-sm font-semibold ${checked ? "line-through text-slate-400" : "text-slate-800"}">${escapeHtml(task.title)}</span>
+                                    <div class="flex items-center gap-1.5">
+                                        ${isOverridden ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 font-semibold">本機暫存</span>' : ""}
+                                        ${statusBadge(st)}
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(task.detail)}</p>
+                            </div>
+                        </label>
+                    `;
+                }).join("");
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                        <div class="p-5 sm:p-6 border-b border-slate-100">
+                            <div class="flex flex-wrap items-start justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                                        <span class="text-[11px] font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/70">${escapeHtml(phase.code)}</span>
+                                        ${statusBadge(phaseEffectiveStatus)}
+                                        <span class="text-xs text-slate-400">${escapeHtml(phase.owner)}</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-900">${escapeHtml(phase.title)}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-1">${escapeHtml(phase.summary)}</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="text-lg font-extrabold text-slate-900">${doneCount} / ${totalCount}</div>
+                                    <div class="text-[11px] text-slate-400">${escapeHtml(phase.completedAt)}</div>
+                                </div>
+                            </div>
+                            <div class="mt-4 w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full rounded-full ${pct === 100 ? "bg-emerald-500" : "bg-indigo-500"} transition-all duration-300" style="width: ${pct}%"></div>
+                            </div>
+                            ${deliverablesHtml ? `<div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="text-[11px] text-slate-400 mr-1">產出檔案：</span>${deliverablesHtml}</div>` : ""}
+                        </div>
+                        <div class="p-4 sm:p-5 bg-slate-50/40 space-y-2.5">
+                            ${tasksHtml}
+                        </div>
+                    </article>
+                `;
+            }).filter(Boolean).join("");
+
+            container.innerHTML = cardsHtml || `
+                <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                    目前篩選條件下沒有符合的任務項目。
+                </div>
+            `;
+        }
+
+        function renderBacklog() {
+            const container = document.getElementById("backlog-list");
+            const sourceFilter = document.getElementById("backlog-source-filter").value;
+            const statusFilter = document.getElementById("backlog-status-filter").value;
+
+            const filtered = backlogItems.filter(item => {
+                if (backlogCategoryFilter !== "all" && item.category !== backlogCategoryFilter) return false;
+                if (sourceFilter !== "all" && (item.source || "user") !== sourceFilter) return false;
+                if (statusFilter === "active" && item.status === "done") return false;
+                if (statusFilter !== "all" && statusFilter !== "active" && item.status !== statusFilter) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                        這個篩選條件下目前沒有項目，可以在上方輸入框新增你想製作的新功能或修改點子！
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const done = item.status === "done";
+                const sourceTag = item.source === "ai"
+                    ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">AI 發想建議</span>'
+                    : '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">我新增的</span>';
+
+                return `
+                    <article class="bg-white rounded-2xl border ${done ? "border-slate-200/80 opacity-75" : "border-slate-200 hover:border-indigo-300"} p-4 sm:p-5 shadow-xs transition">
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" ${done ? "checked" : ""} onchange="toggleBacklogDone('${escapeHtml(item.id)}')"
+                                   class="mt-1 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                            <div class="flex-1 min-w-0 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${priorityBadge(item.priority)}
+                                        ${categoryBadge(item.category)}
+                                        ${statusBadge(item.status)}
+                                        ${sourceTag}
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="startEditBacklog('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition inline-flex items-center gap-1">
+                                            <i class="ph ph-pencil-simple"></i> 編輯
+                                        </button>
+                                        <button onclick="deleteBacklogItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition inline-flex items-center gap-1">
+                                            <i class="ph ph-trash"></i> 刪除
+                                        </button>
+                                    </div>
+                                </div>
+                                <h4 class="text-sm sm:text-base font-bold ${done ? "line-through text-slate-400" : "text-slate-900"}">${escapeHtml(item.title)}</h4>
+                                ${item.note ? `<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(item.note)}</p>` : ""}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderTimeline() {
+            const list = document.getElementById("timeline-list");
+            const items = [...window.PROGRESS_DATA.linkedConversation.recentActivity].reverse();
+            list.innerHTML = items.map((item, idx) => `
+                <li class="ml-6">
+                    <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full ${idx === 0 ? "bg-indigo-600 text-white ring-4 ring-indigo-100" : "bg-white border-2 border-indigo-300"}">
+                        ${idx === 0 ? '<i class="ph-bold ph-check text-[10px]"></i>' : ""}
+                    </span>
+                    <time class="block text-xs font-mono text-slate-400 mb-0.5">${escapeHtml(item.time)}</time>
+                    <p class="text-sm font-medium text-slate-800">${escapeHtml(item.event)}</p>
+                </li>
+            `).join("");
+        }
+
+        function renderCompliance() {
+            const grid = document.getElementById("compliance-grid");
+            grid.innerHTML = window.PROGRESS_DATA.compliance.map(c => `
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                    <i class="ph-fill ph-check-circle text-emerald-600 text-xl shrink-0"></i>
+                    <span class="text-sm font-medium text-slate-800">${escapeHtml(c.label)}</span>
+                </div>
+            `).join("");
+        }
+
+        function copySyncPrompt() {
+            const promptText = "請幫我從另一個對話框（c2ea205b-ec8a-4e8c-930a-09d4cbd1408f）同步特殊選才平台的最新進度，更新 PROGRESS.md 與 progress-data.js。";
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(promptText).then(() => {
+                    showToast("已複製同步指令，可直接貼到進度表對話框使用！");
+                }).catch(() => {
+                    showToast("請直接在對話框輸入：幫我同步最新進度");
+                });
+            } else {
+                showToast("請直接在對話框輸入：幫我同步最新進度");
+            }
+        }
+
+        async function triggerLiveSync() {
+            if (!serverSyncAvailable) {
+                copySyncPrompt();
+                return;
+            }
+            try {
+                const res = await fetch("/api/sync", { method: "POST" });
+                const data = await res.json();
+                if (data.ok && data.liveSync) {
+                    window.LIVE_SYNC = data.liveSync;
+                    renderHeaderAndStats();
+                    showToast(`即時同步完成！來源對話框累計 ${data.liveSync.transcriptSteps ?? "?"} 步，CSV ${data.liveSync.csvRows ?? "?"} 筆。`);
+                } else {
+                    showToast("同步失敗，請檢查本機伺服器狀態。");
+                }
+            } catch {
+                showToast("無法連線 /api/sync，已改為複製同步指令。");
+                copySyncPrompt();
+            }
+        }
+
+        async function openPhoneModal() {
+            const modal = document.getElementById("phone-modal");
+            const urlInput = document.getElementById("phone-lan-url");
+            const qrBox = document.getElementById("phone-qr-box");
+            const extraEl = document.getElementById("phone-extra-urls");
+            if (!modal) return;
+            modal.classList.remove("hidden");
+
+            let targetUrl = "";
+            let allUrls = [];
+            try {
+                const res = await fetch("/api/network-info", { cache: "no-store" });
+                if (res.ok) {
+                    const info = await res.json();
+                    targetUrl = info.primaryLanUrl || "";
+                    allUrls = Array.isArray(info.lanAddresses) ? info.lanAddresses : [];
+                }
+            } catch {}
+
+            if (!targetUrl && window.location.protocol.startsWith("http") && !["127.0.0.1", "localhost"].includes(window.location.hostname)) {
+                targetUrl = window.location.origin;
+            }
+
+            if (targetUrl) {
+                urlInput.value = targetUrl;
+                qrBox.innerHTML = "";
+                if (typeof QRCode === "function") {
+                    new QRCode(qrBox, {
+                        text: targetUrl,
+                        width: 124,
+                        height: 124,
+                        colorDark: "#0f172a",
+                        colorLight: "#ffffff"
+                    });
+                } else {
+                    qrBox.innerHTML = `<span class="text-[11px] text-slate-500 text-center break-all">${escapeHtml(targetUrl)}</span>`;
+                }
+                if (allUrls.length > 1) {
+                    extraEl.innerHTML = "其他可用區網位址：" + allUrls.slice(1, 3).map(u => `<code class="px-1 rounded bg-white border border-slate-200">${escapeHtml(u.url)}</code>`).join(" ");
+                } else {
+                    extraEl.innerHTML = "";
+                }
+            } else {
+                urlInput.value = "請先於本機執行 node server.mjs";
+                qrBox.innerHTML = '<span class="text-[11px] text-slate-400 text-center">需透過 node server.mjs 啟動才可偵測 Wi-Fi 區網 IP</span>';
+                extraEl.innerHTML = "";
+            }
+        }
+
+        function closePhoneModal() {
+            const modal = document.getElementById("phone-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function copyPhoneUrl() {
+            const urlInput = document.getElementById("phone-lan-url");
+            if (!urlInput || !urlInput.value.startsWith("http")) {
+                showToast("目前尚未偵測到區網網址，請先執行 node server.mjs");
+                return;
+            }
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(urlInput.value).then(() => {
+                    showToast(`已複製手機連線網址：${urlInput.value}`);
+                }).catch(() => showToast("請手動複製上方網址"));
+            }
+        }
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") closePhoneModal();
+        });
+
+        function showToast(msg) {
+            const container = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            el.className = "pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg border border-slate-700 fade-in";
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transition = "opacity 0.25s ease";
+                setTimeout(() => el.remove(), 250);
+            }, 3000);
+        }
+
+        function renderAll() {
+            renderHeaderAndStats();
+            renderPhases();
+            renderBacklog();
+            renderTimeline();
+            renderCompliance();
+        }
+
+        window.addEventListener("DOMContentLoaded", async () => {
+            await initBacklogStorage();
+            setView("phases");
+            setStatusFilter("all");
+            setBacklogCategoryFilter("all");
+            renderAll();
+        });
+    </script>
+</body>
+</html>
