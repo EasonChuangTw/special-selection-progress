@@ -3,7 +3,9 @@
 > **連結來源對話框**：[建立特殊選才資訊與交叉查榜平台開發骨架](conversation://c2ea205b-ec8a-4e8c-930a-09d4cbd1408f)（ID: `c2ea205b-ec8a-4e8c-930a-09d4cbd1408f`）  
 > **專案本機路徑**：`c:\Users\user\OneDrive\Desktop\特殊選材平台`  
 > **主網站預覽網址**：`http://127.0.0.1:8000`  
-> **進度看板網址**：`http://127.0.0.1:8080`（支援同 Wi-Fi 手機區網掃 QR Code 觀看與同步編輯！）  
+> **進度看板本機網址**：`http://127.0.0.1:8080`（支援同 Wi-Fi 手機區網掃 QR Code 觀看與即時存檔）  
+> **進度看板 4G／5G 永久網址（GitHub Pages）**：https://easonchuangtw.github.io/special-selection-progress/  
+> **GitHub Repository**：https://github.com/EasonChuangTw/special-selection-progress  
 > **最後同步時間**：`2026-12-26 22:36 (UTC+8)`（同步至來源對話框第 193 步 + 完成 Phase 6 全數功能與 GitHub Pages 準備）
 
 ---
