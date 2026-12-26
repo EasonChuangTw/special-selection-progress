@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tbg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="16" y1="18" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tbg)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="white" stroke-opacity="0.24" stroke-width="1.5"/>
+  <!-- 三段進度條徽章 -->
+  <rect x="14" y="17" width="10" height="30" rx="4" fill="url(#accent)" fill-opacity="0.95"/>
+  <rect x="27" y="17" width="10" height="22" rx="4" fill="url(#accent)" fill-opacity="0.82"/>
+  <rect x="40" y="17" width="10" height="14" rx="4" fill="#FDE047"/>
+  <!-- 勾選光點 -->
+  <circle cx="45" cy="41" r="6" fill="#34D399"/>
+  <path d="M42.3 41L44.2 42.9L47.8 39.2" stroke="#064E3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
