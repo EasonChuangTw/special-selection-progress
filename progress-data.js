@@ -9,8 +9,8 @@ window.PROGRESS_DATA = {
         subtitle: "Special Selection Hub · 開發進度與功能規劃看板",
         projectPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台",
         trackerPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台進度",
-        previewUrl: "http://127.0.0.1:8000",
-        lastSyncedAt: "2026-12-26 22:36 (UTC+8)"
+        previewUrl: "https://easonchuangtw.github.io/special-selection-hub/",
+        lastSyncedAt: "2026-12-27 00:23 (UTC+8)"
     },
     linkedConversation: {
         id: "c2ea205b-ec8a-4e8c-930a-09d4cbd1408f",
@@ -19,7 +19,7 @@ window.PROGRESS_DATA = {
         transcriptPath: "C:\\Users\\user\\.gemini\\antigravity\\brain\\c2ea205b-ec8a-4e8c-930a-09d4cbd1408f\\.system_generated\\logs\\transcript.jsonl",
         lastStepIndex: 192,
         totalSteps: 193,
-        latestMilestone: "已完成管理員 CSV 拖曳批次匯入簡章／榜單工具、專屬品牌 SVG Logo／Favicon 與全站 Duotone Icon 美化、忘記密碼、手機版審核後台卡片 RWD，以及進度看板 GitHub Pages 4G 手機永久部署準備！",
+        latestMilestone: "全部 13 項發想與優化清單 100% 完工！已完成「趨勢與經驗」新分頁（歷年名額趨勢圖＋落點分析＋面試考古題牆）、公開連結最後抓取時間、CSV 同步腳本，並將主網站與進度看板雙雙推上 GitHub Pages 供 4G 手機隨時預覽！",
         recentActivity: [
             { time: "2026-12-25 15:43", event: "完成開發骨架、爬蟲實測（10 筆公開連結）與 .gitignore / .env.example" },
             { time: "2026-12-25 15:51", event: "資料夾分類完成，原始原型歸檔至 reference/ 並補齊各目錄 README" },
@@ -27,9 +27,10 @@ window.PROGRESS_DATA = {
             { time: "2026-12-25 16:29", event: "於 Supabase 跑完 SQL 並修復防提權觸發器 SECURITY INVOKER 漏洞，5 項驗證全數通過" },
             { time: "2026-12-26 00:24", event: "完成 .env 設定並將 web/ 全面串接 Supabase Auth、Storage 與 RLS" },
             { time: "2026-12-26 00:37", event: "新增 Google 帳號登入按鈕、白話錯誤提示、3 步驟解鎖卡與新版版面優化" },
-            { time: "2026-12-26 00:50", event: "來源對話框完成 Phase 5：志願與備審分頁、校系並排比較、備審檢核表、Q&A、公開連結分類篩選與資格比對預設範例，瀏覽器實測零錯誤" },
-            { time: "2026-12-26 22:22", event: "同步完成 Phase 6 第一批：校名簡稱與台/臺搜尋、動態篩選、116 聯招日程倒數與 .ics 匯出、6 校系上限與面試撞期防呆、報名費備忘與手機 QR 連線" },
-            { time: "2026-12-26 22:36", event: "完成 Phase 6 第二批：管理員 CSV 拖曳批次匯入簡章與榜單工具、專屬漸層 SVG Logo/Favicon 與全站 Duotone Icon 美化、忘記密碼、手機版審核卡片 RWD 與 GitHub Pages 靜態發布準備" }
+            { time: "2026-12-26 00:50", event: "來源對話框完成 Phase 5：志願與備審分頁、校系並排比較、備審檢核表、Q&A、公開連結分類篩選與資格比對預設範例" },
+            { time: "2026-12-26 22:36", event: "完成 Phase 6：簡稱／台臺搜尋、日程倒數 .ics、6 校系／撞期防呆、管理員 CSV 拖曳批次匯入、專屬 SVG Logo 與 Duotone 圖示美化" },
+            { time: "2026-12-27 00:07", event: "進度看板正式上架 GitHub Pages（https://easonchuangtw.github.io/special-selection-progress/）" },
+            { time: "2026-12-27 00:23", event: "完成「趨勢與經驗」分頁（歷年名額趨勢圖＋落點分析＋面試考古題分享牆）、公開連結最後抓取時間與 scraper/sync_public_links.py，並將主網站靜態手機預覽版上架 GitHub Pages（https://easonchuangtw.github.io/special-selection-hub/）" }
         ]
     },
     compliance: [
@@ -333,7 +334,13 @@ window.PROGRESS_DATA = {
                     id: "p6-9",
                     title: "進度看板支援 GitHub Pages 4G 手機永久觀看與同 Wi-Fi QR Code",
                     status: "done",
-                    detail: "完成靜態 ./backlog.json 載入相容、.nojekyll 與 DEPLOY_GITHUB_PAGES.md 發布指南。"
+                    detail: "已正式上線至 https://easonchuangtw.github.io/special-selection-progress/。"
+                },
+                {
+                    id: "p6-10",
+                    title: "新增「趨勢與經驗」分頁（歷年名額趨勢圖＋落點分析＋面試考古題分享牆）與公開連結抓取時間",
+                    status: "done",
+                    detail: "建立 web/js/community.js 與 data/links-meta.json，並將主網站靜態手機預覽版上架至 GitHub Pages（不含任何 .env 金鑰）。"
                 }
             ]
         },
@@ -341,20 +348,21 @@ window.PROGRESS_DATA = {
             id: "phase-7",
             code: "PHASE 7",
             title: "正式資料匯入與上架後認證設定",
-            status: "pending",
+            status: "in_progress",
             owner: "scraper/ · db/ · Vercel/Supabase",
-            completedAt: "待正式資料準備後執行",
-            summary: "匯入真實官方簡章與榜單資料，並於正式上架時完成網域白名單、自訂 SMTP、Google OAuth 與防機器人保護。",
+            completedAt: "進行中（1 / 4 已完成）",
+            summary: "已完成公開連結同步腳本與靜態手機預覽上架；待匯入真實歷年簡章與榜單，並於正式架站時設定自訂網域、SMTP、Google OAuth 與 Google 搜尋索引。",
             deliverables: [
-                "預計：CSV 匯入 public_links / brochures 腳本",
-                "預計：正式環境部署與 OAuth 設定"
+                "scraper/sync_public_links.py（已完成）",
+                "主網站手機預覽版 GitHub Pages（已完成）",
+                "預計：正式歷年簡章與榜單資料匯入 + Vercel/自訂網域正式上架"
             ],
             tasks: [
                 {
                     id: "p7-1",
                     title: "建立公開招生連結匯入腳本（CSV → public.public_links）",
-                    status: "pending",
-                    detail: "將 data/special_links.csv 自動 upsert 同步至 Supabase public_links 資料表。"
+                    status: "done",
+                    detail: "已建立 scraper/sync_public_links.py（顯式 for 迴圈、不寫死金鑰），自動更新 data/links-meta.json 並支援一鍵 upsert 至 Supabase。"
                 },
                 {
                     id: "p7-2",
