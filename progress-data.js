@@ -10,7 +10,7 @@ window.PROGRESS_DATA = {
         projectPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台",
         trackerPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台進度",
         previewUrl: "https://easonchuangtw.github.io/special-selection-hub/",
-        lastSyncedAt: "2026-12-27 00:23 (UTC+8)"
+        lastSyncedAt: "2026-12-28 20:01 (UTC+8)"
     },
     linkedConversation: {
         id: "c2ea205b-ec8a-4e8c-930a-09d4cbd1408f",
@@ -19,18 +19,17 @@ window.PROGRESS_DATA = {
         transcriptPath: "C:\\Users\\user\\.gemini\\antigravity\\brain\\c2ea205b-ec8a-4e8c-930a-09d4cbd1408f\\.system_generated\\logs\\transcript.jsonl",
         lastStepIndex: 192,
         totalSteps: 193,
-        latestMilestone: "全部 13 項發想與優化清單 100% 完工！已完成「趨勢與經驗」新分頁（歷年名額趨勢圖＋落點分析＋面試考古題牆）、公開連結最後抓取時間、CSV 同步腳本，並將主網站與進度看板雙雙推上 GitHub Pages 供 4G 手機隨時預覽！",
+        latestMilestone: "官方歷年簡章爬蟲大突破！已從技專聯招會成功抓取 113～116 學年度共 2,692 筆真實官方簡章（brochures_official.csv / .json），並完成 Supabase 匯入腳本與交叉查榜去識別化遮罩流程，距離 100% 僅剩最後 1 步（前端接入真實資料＋正式架站部署）！",
         recentActivity: [
             { time: "2026-12-25 15:43", event: "完成開發骨架、爬蟲實測（10 筆公開連結）與 .gitignore / .env.example" },
             { time: "2026-12-25 15:51", event: "資料夾分類完成，原始原型歸檔至 reference/ 並補齊各目錄 README" },
             { time: "2026-12-25 15:58", event: "完成 db/ 四支 SQL 建表、RLS、私有儲存桶與權限驗證腳本" },
             { time: "2026-12-25 16:29", event: "於 Supabase 跑完 SQL 並修復防提權觸發器 SECURITY INVOKER 漏洞，5 項驗證全數通過" },
             { time: "2026-12-26 00:24", event: "完成 .env 設定並將 web/ 全面串接 Supabase Auth、Storage 與 RLS" },
-            { time: "2026-12-26 00:37", event: "新增 Google 帳號登入按鈕、白話錯誤提示、3 步驟解鎖卡與新版版面優化" },
             { time: "2026-12-26 00:50", event: "來源對話框完成 Phase 5：志願與備審分頁、校系並排比較、備審檢核表、Q&A、公開連結分類篩選與資格比對預設範例" },
             { time: "2026-12-26 22:36", event: "完成 Phase 6：簡稱／台臺搜尋、日程倒數 .ics、6 校系／撞期防呆、管理員 CSV 拖曳批次匯入、專屬 SVG Logo 與 Duotone 圖示美化" },
-            { time: "2026-12-27 00:07", event: "進度看板正式上架 GitHub Pages（https://easonchuangtw.github.io/special-selection-progress/）" },
-            { time: "2026-12-27 00:23", event: "完成「趨勢與經驗」分頁（歷年名額趨勢圖＋落點分析＋面試考古題分享牆）、公開連結最後抓取時間與 scraper/sync_public_links.py，並將主網站靜態手機預覽版上架 GitHub Pages（https://easonchuangtw.github.io/special-selection-hub/）" }
+            { time: "2026-12-27 00:23", event: "完成「趨勢與經驗」分頁、公開連結最後抓取時間與雙網站 GitHub Pages 上線" },
+            { time: "2026-12-28 20:01", event: "完成 scraper/ 完整資料管線：抓取 JCTV 113～116 學年度共 2,692 筆官方簡章（UTF-8 BOM CSV + JSON）、建立 sync_brochures.py 與交叉查榜去識別化遮罩腳本 prepare_cross_admissions.py" }
         ]
     },
     compliance: [
@@ -349,13 +348,14 @@ window.PROGRESS_DATA = {
             code: "PHASE 7",
             title: "正式資料匯入與上架後認證設定",
             status: "in_progress",
-            owner: "scraper/ · db/ · Vercel/Supabase",
-            completedAt: "進行中（1 / 4 已完成）",
-            summary: "已完成公開連結同步腳本與靜態手機預覽上架；待匯入真實歷年簡章與榜單，並於正式架站時設定自訂網域、SMTP、Google OAuth 與 Google 搜尋索引。",
+            owner: "scraper/ · web/ · Vercel/Supabase",
+            completedAt: "進行中（3 / 4 已完成）",
+            summary: "已完成 113～116 學年度 2,692 筆官方簡章爬蟲、Supabase 同步腳本與交叉查榜去識別化流程；僅剩最後一步：讓前端接入真實 2,692 筆簡章與完成 Vercel／Google 正式架站部署！",
             deliverables: [
                 "scraper/sync_public_links.py（已完成）",
-                "主網站手機預覽版 GitHub Pages（已完成）",
-                "預計：正式歷年簡章與榜單資料匯入 + Vercel/自訂網域正式上架"
+                "scraper/scrape_brochures.py → data/brochures_official.csv（2,692 筆，已完成）",
+                "scraper/sync_brochures.py + prepare_cross_admissions.py（已完成）",
+                "待完成：前端分頁載入 2,692 筆官方簡章 + Vercel／自訂網域上架"
             ],
             tasks: [
                 {
@@ -366,21 +366,21 @@ window.PROGRESS_DATA = {
                 },
                 {
                     id: "p7-2",
-                    title: "擴充爬蟲並匯入歷年官方簡章至 public.brochures",
-                    status: "pending",
-                    detail: "補齊各校系學年度、招生管道、名額、最低錄取標準與資格標籤，讓首頁顯示真實簡章。"
+                    title: "擴充爬蟲並產出 113～116 官方簡章（2,692 筆）與 Supabase 同步腳本",
+                    status: "done",
+                    detail: "建立 scraper/scrape_brochures.py 下載解析 JCTV 113–116 官方簡章 Excel，產出 2,692 筆 10 大學群正式簡章（UTF-8 BOM CSV + JSON）與 sync_brochures.py。"
                 },
                 {
                     id: "p7-3",
-                    title: "規劃正式交叉查榜資料（遮罩個資）匯入流程",
-                    status: "pending",
-                    detail: "確認僅使用公開榜單與遮罩姓名，匯入 public.cross_admissions 供已核准學生查詢。"
+                    title: "建立交叉查榜資料強制去識別化遮罩與匯入流程",
+                    status: "done",
+                    detail: "建立 scraper/prepare_cross_admissions.py（自動將姓名遮罩為「陳○宇」、建立空白範本、.gitignore 排除未遮罩原檔），支援批次寫入 public.cross_admissions。"
                 },
                 {
                     id: "p7-4",
-                    title: "上架設定：Site URL 白名單、Resend SMTP、Google OAuth 與 Turnstile",
+                    title: "前端接入 2,692 筆官方簡章並完成 Vercel／Google 正式上架設定",
                     status: "pending",
-                    detail: "部署至 Vercel / Cloudflare Pages，設定正式網域環境變數並實測管理員與學生證審核流程。"
+                    detail: "讓 web/ 分頁顯示真實 2,692 筆官方簡章與真實趨勢圖，補上 Vercel /api/config Serverless 設定，完成 Site URL 白名單、Resend SMTP、Google OAuth、Turnstile 與 Google Search Console。"
                 }
             ]
         }
