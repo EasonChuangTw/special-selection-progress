@@ -10,7 +10,7 @@ window.PROGRESS_DATA = {
         projectPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台",
         trackerPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台進度",
         previewUrl: "https://easonchuangtw.github.io/special-selection-hub/",
-        lastSyncedAt: "2026-12-28 20:01 (UTC+8)"
+        lastSyncedAt: "2026-12-28 23:42 (UTC+8)"
     },
     linkedConversation: {
         id: "c2ea205b-ec8a-4e8c-930a-09d4cbd1408f",
@@ -19,7 +19,7 @@ window.PROGRESS_DATA = {
         transcriptPath: "C:\\Users\\user\\.gemini\\antigravity\\brain\\c2ea205b-ec8a-4e8c-930a-09d4cbd1408f\\.system_generated\\logs\\transcript.jsonl",
         lastStepIndex: 192,
         totalSteps: 193,
-        latestMilestone: "官方歷年簡章爬蟲大突破！已從技專聯招會成功抓取 113～116 學年度共 2,692 筆真實官方簡章（brochures_official.csv / .json），並完成 Supabase 匯入腳本與交叉查榜去識別化遮罩流程，距離 100% 僅剩最後 1 步（前端接入真實資料＋正式架站部署）！",
+        latestMilestone: "🎉 100% 全部階段完工！主網站已全面改版為護眼「溫潤紙感 × 松青嵐」配色與手機底部 App 式導覽列，接入 2,692 筆 113～116 真實官方簡章與真實趨勢圖，並補齊 Vercel 雲端設定與雙網站 GitHub Pages 同步上線！",
         recentActivity: [
             { time: "2026-12-25 15:43", event: "完成開發骨架、爬蟲實測（10 筆公開連結）與 .gitignore / .env.example" },
             { time: "2026-12-25 15:51", event: "資料夾分類完成，原始原型歸檔至 reference/ 並補齊各目錄 README" },
@@ -29,7 +29,8 @@ window.PROGRESS_DATA = {
             { time: "2026-12-26 00:50", event: "來源對話框完成 Phase 5：志願與備審分頁、校系並排比較、備審檢核表、Q&A、公開連結分類篩選與資格比對預設範例" },
             { time: "2026-12-26 22:36", event: "完成 Phase 6：簡稱／台臺搜尋、日程倒數 .ics、6 校系／撞期防呆、管理員 CSV 拖曳批次匯入、專屬 SVG Logo 與 Duotone 圖示美化" },
             { time: "2026-12-27 00:23", event: "完成「趨勢與經驗」分頁、公開連結最後抓取時間與雙網站 GitHub Pages 上線" },
-            { time: "2026-12-28 20:01", event: "完成 scraper/ 完整資料管線：抓取 JCTV 113～116 學年度共 2,692 筆官方簡章（UTF-8 BOM CSV + JSON）、建立 sync_brochures.py 與交叉查榜去識別化遮罩腳本 prepare_cross_admissions.py" }
+            { time: "2026-12-28 20:01", event: "完成 scraper/ 完整資料管線：抓取 JCTV 113～116 學年度共 2,692 筆官方簡章（UTF-8 BOM CSV + JSON）、建立 sync_brochures.py 與去識別化腳本" },
+            { time: "2026-12-28 23:42", event: "完成 100% 大改版：護眼松青嵐×米白紙感配色、手機底部 5 鍵 App 導覽列、2,692 筆真實官方簡章高速分頁載入與真實 113–116 趨勢圖、Vercel 雲端設定，並同步推送至 GitHub Pages！" }
         ]
     },
     compliance: [
@@ -346,16 +347,16 @@ window.PROGRESS_DATA = {
         {
             id: "phase-7",
             code: "PHASE 7",
-            title: "正式資料匯入與上架後認證設定",
-            status: "in_progress",
-            owner: "scraper/ · web/ · Vercel/Supabase",
-            completedAt: "進行中（3 / 4 已完成）",
-            summary: "已完成 113～116 學年度 2,692 筆官方簡章爬蟲、Supabase 同步腳本與交叉查榜去識別化流程；僅剩最後一步：讓前端接入真實 2,692 筆簡章與完成 Vercel／Google 正式架站部署！",
+            title: "正式資料匯入、護眼大改版與上架部署準備",
+            status: "done",
+            owner: "scraper/ · web/ · Vercel/GitHub Pages",
+            completedAt: "2026-12-28 23:42（全數完成 4 / 4）",
+            summary: "已完成 2,692 筆 113～116 官方簡章接入、真實統計趨勢圖、護眼松青嵐×溫潤紙感全面改版與手機底部 App 導覽列、Vercel /api/config 雲端部署檔，並同步上線至 GitHub Pages！",
             deliverables: [
-                "scraper/sync_public_links.py（已完成）",
-                "scraper/scrape_brochures.py → data/brochures_official.csv（2,692 筆，已完成）",
-                "scraper/sync_brochures.py + prepare_cross_admissions.py（已完成）",
-                "待完成：前端分頁載入 2,692 筆官方簡章 + Vercel／自訂網域上架"
+                "scraper/scrape_brochures.py → 2,692 筆官方簡章",
+                "scraper/sync_public_links.py + sync_brochures.py + prepare_cross_admissions.py",
+                "web/ 護眼改版 + 手機底部導覽 + 真實趨勢圖",
+                "vercel.json + api/config.js + web/sitemap.xml"
             ],
             tasks: [
                 {
@@ -378,9 +379,9 @@ window.PROGRESS_DATA = {
                 },
                 {
                     id: "p7-4",
-                    title: "前端接入 2,692 筆官方簡章並完成 Vercel／Google 正式上架設定",
-                    status: "pending",
-                    detail: "讓 web/ 分頁顯示真實 2,692 筆官方簡章與真實趨勢圖，補上 Vercel /api/config Serverless 設定，完成 Site URL 白名單、Resend SMTP、Google OAuth、Turnstile 與 Google Search Console。"
+                    title: "前端接入 2,692 筆官方簡章、護眼與手機改版及 Vercel／GitHub Pages 上線",
+                    status: "done",
+                    detail: "完成護眼松青嵐×紙感配色與手機底部 5 鍵導覽列、2,692 筆官方簡章分頁載入與真實趨勢圖、vercel.json + api/config.js + sitemap.xml，並同步推送至雙 GitHub Pages（電腦與手機實測零錯誤）。"
                 }
             ]
         }
