@@ -158,7 +158,7 @@
                 <span id="storage-mode-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-300 text-[11px] border border-white/10"></span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-                <span id="top-sync-time" class="text-slate-400 hidden lg:inline"></span>
+                <span id="top-sync-time" class="text-slate-300 hidden lg:inline"></span>
                 <button onclick="triggerLiveSync()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-slate-100 border border-white/10 transition inline-flex items-center gap-1">
                     <i class="ph ph-arrows-clockwise"></i> <span class="hidden sm:inline">即時同步</span>
                 </button>
@@ -226,20 +226,20 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-24 lg:pb-10 space-y-5 sm:space-y-6">
 
         <!-- Hero 總覽進度卡（沉靜松青 × 建築微格線，與主站零違和） -->
-        <section class="rounded-2xl sm:rounded-3xl hero-surface text-white p-5 sm:p-7 shadow-sm border border-teal-900/20">
+        <section class="rounded-2xl sm:rounded-3xl bg-[#134e4a] hero-surface text-white p-5 sm:p-7 shadow-sm border border-teal-900/20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
                 <div class="lg:col-span-7 space-y-3.5">
                     <div>
                         <h2 class="text-xl sm:text-[28px] font-extrabold tracking-tight text-[#fdfcf9]">
                             專案整體完成度 <span id="overall-pct" class="text-emerald-200 tabular-nums">0%</span>
                         </h2>
-                        <p id="latest-milestone" class="text-xs sm:text-sm text-teal-50/85 mt-2 leading-relaxed max-w-[65ch]"></p>
+                        <p id="latest-milestone" class="text-xs sm:text-sm text-teal-50 mt-2 leading-relaxed max-w-[65ch]"></p>
                     </div>
                     <div class="space-y-2">
                         <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
                             <div id="overall-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200 transition-all duration-500" style="width: 0%"></div>
                         </div>
-                        <div class="flex flex-wrap items-center justify-between text-xs text-teal-100/80 gap-2 tabular-nums">
+                        <div class="flex flex-wrap items-center justify-between text-xs text-teal-50 gap-2 tabular-nums">
                             <span id="overall-counts">已完成 0 / 0 項任務</span>
                             <span id="live-sync-badge"></span>
                         </div>
@@ -247,19 +247,19 @@
                 </div>
 
                 <div class="lg:col-span-5 grid grid-cols-2 gap-2.5 sm:gap-3">
-                    <div class="rounded-xl sm:rounded-2xl bg-white/10 border border-white/15 p-3.5 sm:p-4">
-                        <div class="text-[11px] text-teal-100/80">已完成階段</div>
+                    <div class="rounded-xl sm:rounded-2xl bg-[#0d3b38]/80 border border-white/15 p-3.5 sm:p-4">
+                        <div class="text-[11px] text-teal-100">已完成階段</div>
                         <div id="kpi-phases" class="text-xl sm:text-2xl font-extrabold mt-1 text-emerald-200 tabular-nums">0 / 7</div>
                     </div>
-                    <div class="rounded-xl sm:rounded-2xl bg-white/10 border border-white/15 p-3.5 sm:p-4">
-                        <div class="text-[11px] text-teal-100/80">已完成任務</div>
+                    <div class="rounded-xl sm:rounded-2xl bg-[#0d3b38]/80 border border-white/15 p-3.5 sm:p-4">
+                        <div class="text-[11px] text-teal-100">已完成任務</div>
                         <div id="kpi-done" class="text-xl sm:text-2xl font-extrabold mt-1 text-white tabular-nums">0</div>
                     </div>
-                    <div class="rounded-xl sm:rounded-2xl bg-white/10 border border-white/15 p-3.5 sm:p-4">
-                        <div class="text-[11px] text-teal-100/80">進行中任務</div>
+                    <div class="rounded-xl sm:rounded-2xl bg-[#0d3b38]/80 border border-white/15 p-3.5 sm:p-4">
+                        <div class="text-[11px] text-teal-100">進行中任務</div>
                         <div id="kpi-active" class="text-xl sm:text-2xl font-extrabold mt-1 text-amber-200 tabular-nums">0</div>
                     </div>
-                    <div onclick="setView('backlog')" class="rounded-xl sm:rounded-2xl bg-white/14 hover:bg-white/20 border border-white/20 p-3.5 sm:p-4 cursor-pointer transition">
+                    <div onclick="setView('backlog')" class="rounded-xl sm:rounded-2xl bg-[#0d3b38]/90 hover:bg-[#092b29] border border-white/25 p-3.5 sm:p-4 cursor-pointer transition">
                         <div class="text-[11px] text-teal-50 flex items-center justify-between">
                             <span>待製作／修改筆記</span>
                             <i class="ph-bold ph-arrow-right"></i>
@@ -379,7 +379,7 @@
                                 取消編輯
                             </button>
                         </div>
-                        <button type="button" onclick="resetBacklogToDefault()" class="text-xs text-slate-400 hover:text-rose-600 transition">
+                        <button type="button" onclick="resetBacklogToDefault()" class="text-xs text-slate-600 hover:text-rose-700 transition">
                             還原預設 AI 建議清單
                         </button>
                     </div>
@@ -478,7 +478,7 @@
                         <p class="text-[11px] text-slate-500">掃描 QR Code 立即連線，手機與電腦即時同步</p>
                     </div>
                 </div>
-                <button onclick="closePhoneModal()" aria-label="關閉手機觀看視窗" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                <button onclick="closePhoneModal()" aria-label="關閉手機觀看視窗" class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
                     <i class="ph-bold ph-x text-lg"></i>
                 </button>
             </div>
@@ -491,7 +491,7 @@
                     </div>
                     <div class="flex flex-col sm:flex-row items-center gap-4">
                         <div id="phone-qr-box" class="w-36 h-36 bg-white rounded-2xl border border-sky-200 p-2 flex items-center justify-center shrink-0 shadow-xs">
-                            <span class="text-[11px] text-slate-400 text-center">偵測區網位址中...</span>
+                            <span class="text-[11px] text-slate-600 text-center">偵測區網位址中...</span>
                         </div>
                         <div class="space-y-2 flex-1 min-w-0 w-full">
                             <div class="text-xs text-slate-600">手機連上與電腦<strong>同一個 Wi-Fi</strong>，用相機掃描左方 QR Code 或輸入網址：</div>
@@ -636,7 +636,7 @@
                 el.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[11px] border border-emerald-400/30";
             } else {
                 el.textContent = "本機瀏覽器儲存";
-                el.className = "px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px] border border-slate-700";
+                el.className = "px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[11px] border border-slate-700";
             }
         }
 
@@ -1004,7 +1004,7 @@
                                    class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
                             <div class="flex-1 min-w-0">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span class="text-sm font-semibold ${checked ? "line-through text-slate-400" : "text-slate-800"}">${escapeHtml(task.title)}</span>
+                                    <span class="text-sm font-semibold ${checked ? "line-through text-slate-500" : "text-slate-800"}">${escapeHtml(task.title)}</span>
                                     <div class="flex items-center gap-1.5">
                                         ${isOverridden ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 font-semibold">本機暫存</span>' : ""}
                                         ${statusBadge(st)}
@@ -1024,20 +1024,20 @@
                                     <div class="flex items-center gap-2 mb-1.5 flex-wrap">
                                         <span class="text-[11px] font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/70">${escapeHtml(phase.code)}</span>
                                         ${statusBadge(phaseEffectiveStatus)}
-                                        <span class="text-xs text-slate-400">${escapeHtml(phase.owner)}</span>
+                                        <span class="text-xs text-slate-600">${escapeHtml(phase.owner)}</span>
                                     </div>
                                     <h3 class="text-lg font-bold text-slate-900">${escapeHtml(phase.title)}</h3>
-                                    <p class="text-xs sm:text-sm text-slate-500 mt-1">${escapeHtml(phase.summary)}</p>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(phase.summary)}</p>
                                 </div>
                                 <div class="text-right shrink-0">
-                                    <div class="text-lg font-extrabold text-slate-900">${doneCount} / ${totalCount}</div>
-                                    <div class="text-[11px] text-slate-400">${escapeHtml(phase.completedAt)}</div>
+                                    <div class="text-lg font-extrabold text-slate-900 tabular-nums">${doneCount} / ${totalCount}</div>
+                                    <div class="text-[11px] text-slate-600 tabular-nums">${escapeHtml(phase.completedAt)}</div>
                                 </div>
                             </div>
                             <div class="mt-4 w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                                <div class="h-full rounded-full ${pct === 100 ? "bg-emerald-500" : "bg-indigo-500"} transition-all duration-300" style="width: ${pct}%"></div>
+                                <div class="h-full rounded-full ${pct === 100 ? "bg-emerald-600" : "bg-teal-700"} transition-all duration-300" style="width: ${pct}%"></div>
                             </div>
-                            ${deliverablesHtml ? `<div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="text-[11px] text-slate-400 mr-1">產出檔案：</span>${deliverablesHtml}</div>` : ""}
+                            ${deliverablesHtml ? `<div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="text-[11px] text-slate-600 mr-1">產出檔案：</span>${deliverablesHtml}</div>` : ""}
                         </div>
                         <div class="p-4 sm:p-5 bg-slate-50/40 space-y-2.5">
                             ${tasksHtml}
@@ -1103,7 +1103,7 @@
                                         </button>
                                     </div>
                                 </div>
-                                <h4 class="text-sm sm:text-base font-bold ${done ? "line-through text-slate-400" : "text-slate-900"}">${escapeHtml(item.title)}</h4>
+                                <h4 class="text-sm sm:text-base font-bold ${done ? "line-through text-slate-500" : "text-slate-900"}">${escapeHtml(item.title)}</h4>
                                 ${item.note ? `<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(item.note)}</p>` : ""}
                             </div>
                         </div>
@@ -1120,7 +1120,7 @@
                     <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full ${idx === 0 ? "bg-indigo-600 text-white ring-4 ring-indigo-100" : "bg-white border-2 border-indigo-300"}">
                         ${idx === 0 ? '<i class="ph-bold ph-check text-[10px]"></i>' : ""}
                     </span>
-                    <time class="block text-xs font-mono text-slate-400 mb-0.5">${escapeHtml(item.time)}</time>
+                    <time class="block text-xs font-mono text-slate-600 mb-0.5 tabular-nums">${escapeHtml(item.time)}</time>
                     <p class="text-sm font-medium text-slate-800">${escapeHtml(item.event)}</p>
                 </li>
             `).join("");
@@ -1214,7 +1214,7 @@
                 }
             } else {
                 urlInput.value = "請先於本機執行 node server.mjs";
-                qrBox.innerHTML = '<span class="text-[11px] text-slate-400 text-center">需透過 node server.mjs 啟動才可偵測 Wi-Fi 區網 IP</span>';
+                qrBox.innerHTML = '<span class="text-[11px] text-slate-600 text-center">需透過 node server.mjs 啟動才可偵測 Wi-Fi 區網 IP</span>';
                 extraEl.innerHTML = "";
             }
         }
