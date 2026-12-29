@@ -10,7 +10,7 @@ window.PROGRESS_DATA = {
         projectPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台",
         trackerPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台進度",
         previewUrl: "https://easonchuangtw.github.io/special-selection-hub/",
-        lastSyncedAt: "2026-12-28 23:42 (UTC+8)"
+        lastSyncedAt: "2026-12-29 16:50 (UTC+8)"
     },
     linkedConversation: {
         id: "c2ea205b-ec8a-4e8c-930a-09d4cbd1408f",
@@ -19,7 +19,7 @@ window.PROGRESS_DATA = {
         transcriptPath: "C:\\Users\\user\\.gemini\\antigravity\\brain\\c2ea205b-ec8a-4e8c-930a-09d4cbd1408f\\.system_generated\\logs\\transcript.jsonl",
         lastStepIndex: 192,
         totalSteps: 193,
-        latestMilestone: "🎉 100% 全部階段完工！主網站已全面改版為護眼「溫潤紙感 × 松青嵐」配色與手機底部 App 式導覽列，接入 2,692 筆 113～116 真實官方簡章與真實趨勢圖，並補齊 Vercel 雲端設定與雙網站 GitHub Pages 同步上線！",
+        latestMilestone: "🎉 100% 全部階段完工＋Impeccable 設計打磨升級！主站與進度看板統一採用「溫潤紙感 × 松青嵐」Operate 設計系統，具備雙站手機底部導覽列、2,692 筆 113～116 真實官方簡章、真實趨勢圖與完整鍵盤焦點／無障礙細節。",
         recentActivity: [
             { time: "2026-12-25 15:43", event: "完成開發骨架、爬蟲實測（10 筆公開連結）與 .gitignore / .env.example" },
             { time: "2026-12-25 15:51", event: "資料夾分類完成，原始原型歸檔至 reference/ 並補齊各目錄 README" },
@@ -30,7 +30,8 @@ window.PROGRESS_DATA = {
             { time: "2026-12-26 22:36", event: "完成 Phase 6：簡稱／台臺搜尋、日程倒數 .ics、6 校系／撞期防呆、管理員 CSV 拖曳批次匯入、專屬 SVG Logo 與 Duotone 圖示美化" },
             { time: "2026-12-27 00:23", event: "完成「趨勢與經驗」分頁、公開連結最後抓取時間與雙網站 GitHub Pages 上線" },
             { time: "2026-12-28 20:01", event: "完成 scraper/ 完整資料管線：抓取 JCTV 113～116 學年度共 2,692 筆官方簡章（UTF-8 BOM CSV + JSON）、建立 sync_brochures.py 與去識別化腳本" },
-            { time: "2026-12-28 23:42", event: "完成 100% 大改版：護眼松青嵐×米白紙感配色、手機底部 5 鍵 App 導覽列、2,692 筆真實官方簡章高速分頁載入與真實 113–116 趨勢圖、Vercel 雲端設定，並同步推送至 GitHub Pages！" }
+            { time: "2026-12-28 23:42", event: "完成 100% 大改版：護眼松青嵐×米白紙感配色、手機底部 5 鍵 App 導覽列、2,692 筆真實官方簡章高速分頁載入與真實 113–116 趨勢圖、Vercel 雲端設定" },
+            { time: "2026-12-29 16:50", event: "完成 Impeccable 雙站設計健檢與打磨：重構簡章卡片閱讀層級、手機第一屏可折疊官方連結、修復趨勢圖動態格線、統一進度看板松青嵐主題＋手機底部導覽列與無障礙焦點細節" }
         ]
     },
     compliance: [
@@ -446,63 +447,63 @@ window.PROGRESS_DATA = {
             title: "管理員後台「CSV 拖曳批次匯入簡章與榜單」工具",
             category: "data",
             priority: "high",
-            status: "planned",
+            status: "done",
             source: "ai",
-            note: "目前後台已支援單筆新增簡章；下一步可新增拖曳上傳 CSV 預覽欄位並批次 upsert 進 public.brochures / public.cross_admissions。"
+            note: "已完成！建立 web/js/csv-importer.js，支援拖曳上傳 CSV、下載 UTF-8 BOM 範本檔、匯入前欄位驗證預覽、官方核實勾選與批次寫入 brochures / cross_admissions。"
         },
         {
             id: "idea-4",
             title: "學長姐面試考古題與備審經驗分享牆",
             category: "feature",
             priority: "medium",
-            status: "idea",
+            status: "done",
             source: "ai",
-            note: "按校系整理歷屆面試問題、上機考題型、書審準備重點與錄取心得，可開放匿名投稿並由管理員審核上架。"
+            note: "已完成！建立 web/js/community.js 與「趨勢與經驗」分頁，支援學群篩選、關鍵字搜尋、匿名投稿面試題目與心得及一鍵複製分享。"
         },
         {
             id: "idea-5",
             title: "歷年名額與錄取標準變化趨勢圖（落點分析）",
             category: "feature",
             priority: "medium",
-            status: "idea",
+            status: "done",
             source: "ai",
-            note: "用圖表比較同校系 113～116 學年度的招生名額、審查比重與最低錄取門檻變化，幫助學生區分夢幻／目標／安全志願。"
+            note: "已完成！於「趨勢與經驗」視覺化呈現 113～116 學年度各學群名額與審查比重變化，並提供互動式夢幻／目標／安全落點區間分析。"
         },
         {
             id: "mod-2",
             title: "修正小螢幕下註冊 Modal 捲動與手機版審核後台表格排版",
             category: "modify",
             priority: "medium",
-            status: "planned",
+            status: "done",
             source: "ai",
-            note: "1280×719 螢幕下「首次使用・註冊新帳號」視窗有輕微捲動；審核後台 table 在手機螢幕可改為卡片式 RWD 呈現。"
+            note: "已完成！精簡登入／註冊 Modal 間距適配 720p 視窗，並於管理員審核後台新增手機版卡片式 RWD 呈現（#admin-verification-cards）。"
         },
         {
             id: "mod-3",
             title: "補上「忘記密碼／重寄驗證信」與頁尾個資及學生證銷毀聲明",
             category: "launch",
             priority: "medium",
-            status: "idea",
+            status: "done",
             source: "ai",
-            note: "正式公開前在登入視窗補上忘記密碼重設連結，並在頁尾與上傳區加上清楚的個資與學生證定期銷毀聲明。"
+            note: "已完成！登入表單新增「忘記密碼？」寄送 Supabase 重設密碼信功能，頁尾補上學生證私有加密儲存與定期銷毀原圖聲明。"
         },
         {
             id: "mod-4",
             title: "公開連結區顯示「爬蟲最後更新時間」",
             category: "modify",
             priority: "low",
-            status: "idea",
+            status: "done",
             source: "ai",
-            note: "關鍵字分類與搜尋已由來源對話框完成；可再補上顯示 data/special_links.csv 的檔案最後抓取時間。"
+            note: "已完成！scraper/sync_public_links.py 自動產出 data/links-meta.json，主網站公開連結區即時顯示「最後抓取時間」（同時支援 Supabase 與靜態手機版）。"
         },
         {
             id: "mod-5",
-            title: "補齊 SEO Meta、Favicon 與 LINE／Discord 分享預覽卡（Open Graph）",
+            title: "補齊 SEO Meta、Favicon 與 LINE／Discord 分享預覽卡（Open Graph）＋全站 Icon 美化",
             category: "launch",
             priority: "low",
-            status: "idea",
+            status: "done",
             source: "ai",
-            note: "新增 og:title、og:description、og:image 與網站圖示，未來同學在 LINE 群組或 Dcard 分享網址時會呈現專業預覽圖卡。"
+            note: "已完成！打造專屬松青嵐漸層品牌 SVG Logo／Favicon（主網站與進度看板各一），升級導覽列為 Phosphor Duotone 彩色圖示，並補齊 Open Graph 與 SEO Meta。"
         }
     ]
 };
