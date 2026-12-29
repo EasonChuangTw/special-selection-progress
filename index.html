@@ -311,7 +311,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h3 id="backlog-form-heading" class="text-base font-bold text-slate-900 flex items-center gap-2">
-                            <i class="ph-duotone ph-note-pencil text-indigo-600 text-xl"></i>
+                            <i class="ph-duotone ph-note-pencil text-teal-700 text-xl"></i>
                             寫下「再來要製作什麼」或「哪裡需要修改」
                         </h3>
                         <p class="text-xs text-slate-500 mt-0.5">
@@ -319,7 +319,7 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="copyAsDevPrompt()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+                        <button type="button" onclick="copyAsDevPrompt()" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">
                             <i class="ph-bold ph-magic-wand"></i> 複製成開發指令
                         </button>
                         <button type="button" onclick="exportBacklogMarkdown()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 transition">
@@ -334,11 +334,11 @@
                         <div class="md:col-span-6">
                             <label class="block text-xs font-semibold text-slate-700 mb-1">想製作的功能或修改項目 *</label>
                             <input type="text" id="backlog-title-input" required placeholder="例如：加入各校系面試日程倒數、修正手機版字體大小..."
-                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500">
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/40 focus:border-teal-600">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-slate-700 mb-1">分類</label>
-                            <select id="backlog-category-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                            <select id="backlog-category-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/40">
                                 <option value="feature">新功能開發</option>
                                 <option value="modify">版面／功能修改</option>
                                 <option value="data">資料與爬蟲</option>
@@ -347,7 +347,7 @@
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-slate-700 mb-1">優先級</label>
-                            <select id="backlog-priority-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                            <select id="backlog-priority-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/40">
                                 <option value="high">高（P0）</option>
                                 <option value="medium" selected>中（P1）</option>
                                 <option value="low">低（P2）</option>
@@ -355,7 +355,7 @@
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-slate-700 mb-1">狀態</label>
-                            <select id="backlog-status-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                            <select id="backlog-status-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/40">
                                 <option value="planned">準備製作</option>
                                 <option value="idea">待評估發想</option>
                                 <option value="doing">修改／製作中</option>
@@ -367,12 +367,12 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">詳細想法、修改位置或備註（選填）</label>
                         <textarea id="backlog-note-input" rows="2" placeholder="寫下期望的操作方式、要修改哪一頁，或任何備忘細節..."
-                                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"></textarea>
+                                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/40 focus:border-teal-600"></textarea>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <button type="submit" id="backlog-submit-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+                            <button type="submit" id="backlog-submit-btn" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-1.5">
                                 <i class="ph-bold ph-plus-circle"></i> 加入清單
                             </button>
                             <button type="button" id="backlog-cancel-edit-btn" onclick="cancelBacklogEdit()" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
@@ -438,10 +438,10 @@
 
             <div>
                 <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <i class="ph-duotone ph-clock-counter-clockwise text-indigo-600 text-xl"></i>
+                    <i class="ph-duotone ph-clock-counter-clockwise text-teal-700 text-xl"></i>
                     來源對話框關鍵進度時間軸
                 </h3>
-                <ol id="timeline-list" class="relative border-l-2 border-indigo-100 ml-3 space-y-5"></ol>
+                <ol id="timeline-list" class="relative border-l-2 border-teal-100 ml-3 space-y-5"></ol>
             </div>
         </section>
 
@@ -528,7 +528,7 @@
                     <button onclick="copySyncPrompt()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
                         複製對話框同步指令
                     </button>
-                    <button onclick="closePhoneModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                    <button onclick="closePhoneModal()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">
                         我知道了
                     </button>
                 </div>
@@ -630,7 +630,7 @@
             if (!el) return;
             if (serverSyncAvailable) {
                 el.textContent = "自動存檔：backlog.json";
-                el.className = "px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[11px] border border-indigo-400/30";
+                el.className = "px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-100 text-[11px] border border-teal-400/30";
             } else if (window.location.hostname.endsWith("github.io") || window.location.protocol === "https:") {
                 el.textContent = "雲端靜態版（4G 手機可看）";
                 el.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[11px] border border-emerald-400/30";
@@ -680,7 +680,7 @@
                 return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200"><i class="ph-fill ph-hourglass-medium"></i> 進行中</span>';
             }
             if (status === "planned") {
-                return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200"><i class="ph-fill ph-flag"></i> 準備製作</span>';
+                return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800 border border-teal-200"><i class="ph-fill ph-flag"></i> 準備製作</span>';
             }
             if (status === "idea") {
                 return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200"><i class="ph-fill ph-lightbulb"></i> 待評估發想</span>';
@@ -833,7 +833,7 @@
             document.getElementById("backlog-form").reset();
             document.getElementById("backlog-priority-input").value = "medium";
             document.getElementById("backlog-status-input").value = "planned";
-            document.getElementById("backlog-form-heading").innerHTML = '<i class="ph-duotone ph-note-pencil text-indigo-600 text-xl"></i> 寫下「再來要製作什麼」或「哪裡需要修改」';
+            document.getElementById("backlog-form-heading").innerHTML = '<i class="ph-duotone ph-note-pencil text-teal-700 text-xl"></i> 寫下「再來要製作什麼」或「哪裡需要修改」';
             document.getElementById("backlog-submit-btn").innerHTML = '<i class="ph-bold ph-plus-circle"></i> 加入清單';
             document.getElementById("backlog-cancel-edit-btn").classList.add("hidden");
         }
@@ -998,15 +998,15 @@
                     const checked = st === "done";
                     const isOverridden = Boolean(localOverrides[task.id]);
                     return `
-                        <label class="flex items-start gap-3 p-3.5 rounded-xl border ${checked ? "bg-slate-50/70 border-slate-200/80" : "bg-white border-slate-200 hover:border-indigo-300"} cursor-pointer transition">
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl border ${checked ? "bg-slate-50/70 border-slate-200/80" : "bg-white border-slate-200 hover:border-teal-300"} cursor-pointer transition">
                             <input type="checkbox" ${checked ? "checked" : ""}
                                    onchange="toggleTaskCheck('${escapeHtml(task.id)}', '${escapeHtml(task.status)}')"
-                                   class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                   class="mt-0.5 w-4 h-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600">
                             <div class="flex-1 min-w-0">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <span class="text-sm font-semibold ${checked ? "line-through text-slate-500" : "text-slate-800"}">${escapeHtml(task.title)}</span>
                                     <div class="flex items-center gap-1.5">
-                                        ${isOverridden ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 font-semibold">本機暫存</span>' : ""}
+                                        ${isOverridden ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold">本機暫存</span>' : ""}
                                         ${statusBadge(st)}
                                     </div>
                                 </div>
@@ -1022,7 +1022,7 @@
                             <div class="flex flex-wrap items-start justify-between gap-3">
                                 <div>
                                     <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-                                        <span class="text-[11px] font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/70">${escapeHtml(phase.code)}</span>
+                                        <span class="text-[11px] font-bold tracking-wider px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200/70">${escapeHtml(phase.code)}</span>
                                         ${statusBadge(phaseEffectiveStatus)}
                                         <span class="text-xs text-slate-600">${escapeHtml(phase.owner)}</span>
                                     </div>
@@ -1082,10 +1082,10 @@
                     : '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">我新增的</span>';
 
                 return `
-                    <article class="bg-white rounded-2xl border ${done ? "border-slate-200/80 opacity-75" : "border-slate-200 hover:border-indigo-300"} p-4 sm:p-5 shadow-xs transition">
+                    <article class="bg-white rounded-2xl border ${done ? "border-slate-200/80 opacity-75" : "border-slate-200 hover:border-teal-300"} p-4 sm:p-5 shadow-xs transition">
                         <div class="flex items-start gap-3">
                             <input type="checkbox" ${done ? "checked" : ""} onchange="toggleBacklogDone('${escapeHtml(item.id)}')"
-                                   class="mt-1 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                   class="mt-1 w-4 h-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600 cursor-pointer">
                             <div class="flex-1 min-w-0 space-y-2">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div class="flex flex-wrap items-center gap-1.5">
@@ -1095,7 +1095,7 @@
                                         ${sourceTag}
                                     </div>
                                     <div class="flex items-center gap-1">
-                                        <button onclick="startEditBacklog('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition inline-flex items-center gap-1">
+                                        <button onclick="startEditBacklog('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-teal-800 hover:bg-teal-50 transition inline-flex items-center gap-1">
                                             <i class="ph ph-pencil-simple"></i> 編輯
                                         </button>
                                         <button onclick="deleteBacklogItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition inline-flex items-center gap-1">
@@ -1117,7 +1117,7 @@
             const items = [...window.PROGRESS_DATA.linkedConversation.recentActivity].reverse();
             list.innerHTML = items.map((item, idx) => `
                 <li class="ml-6">
-                    <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full ${idx === 0 ? "bg-indigo-600 text-white ring-4 ring-indigo-100" : "bg-white border-2 border-indigo-300"}">
+                    <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full ${idx === 0 ? "bg-teal-700 text-white ring-4 ring-teal-100" : "bg-white border-2 border-teal-300"}">
                         ${idx === 0 ? '<i class="ph-bold ph-check text-[10px]"></i>' : ""}
                     </span>
                     <time class="block text-xs font-mono text-slate-600 mb-0.5 tabular-nums">${escapeHtml(item.time)}</time>
