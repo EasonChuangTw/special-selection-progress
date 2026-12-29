@@ -10,7 +10,7 @@ window.PROGRESS_DATA = {
         projectPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台",
         trackerPath: "c:\\Users\\user\\OneDrive\\Desktop\\特殊選材平台進度",
         previewUrl: "https://easonchuangtw.github.io/special-selection-hub/",
-        lastSyncedAt: "2026-12-29 16:50 (UTC+8)"
+        lastSyncedAt: "2026-12-29 17:25 (UTC+8)"
     },
     linkedConversation: {
         id: "c2ea205b-ec8a-4e8c-930a-09d4cbd1408f",
@@ -19,7 +19,7 @@ window.PROGRESS_DATA = {
         transcriptPath: "C:\\Users\\user\\.gemini\\antigravity\\brain\\c2ea205b-ec8a-4e8c-930a-09d4cbd1408f\\.system_generated\\logs\\transcript.jsonl",
         lastStepIndex: 192,
         totalSteps: 193,
-        latestMilestone: "🎉 100% 全部階段完工＋Impeccable 設計打磨升級！主站與進度看板統一採用「溫潤紙感 × 松青嵐」Operate 設計系統，具備雙站手機底部導覽列、2,692 筆 113～116 真實官方簡章、真實趨勢圖與完整鍵盤焦點／無障礙細節。",
+        latestMilestone: "🎉 雙站全面大改版為「文青極簡墨藍 × 技優甄審清晰架構」！以畫廊紙白底色＋純白大留白卡片流＋單一墨藍主色＋統一細線單色圖示呈現，並全面修正手機、平板、電腦的 Logo 與標題完整顯示及防亂跳行排版。",
         recentActivity: [
             { time: "2026-12-25 15:43", event: "完成開發骨架、爬蟲實測（10 筆公開連結）與 .gitignore / .env.example" },
             { time: "2026-12-25 15:51", event: "資料夾分類完成，原始原型歸檔至 reference/ 並補齊各目錄 README" },
@@ -27,11 +27,10 @@ window.PROGRESS_DATA = {
             { time: "2026-12-25 16:29", event: "於 Supabase 跑完 SQL 並修復防提權觸發器 SECURITY INVOKER 漏洞，5 項驗證全數通過" },
             { time: "2026-12-26 00:24", event: "完成 .env 設定並將 web/ 全面串接 Supabase Auth、Storage 與 RLS" },
             { time: "2026-12-26 00:50", event: "來源對話框完成 Phase 5：志願與備審分頁、校系並排比較、備審檢核表、Q&A、公開連結分類篩選與資格比對預設範例" },
-            { time: "2026-12-26 22:36", event: "完成 Phase 6：簡稱／台臺搜尋、日程倒數 .ics、6 校系／撞期防呆、管理員 CSV 拖曳批次匯入、專屬 SVG Logo 與 Duotone 圖示美化" },
+            { time: "2026-12-26 22:36", event: "完成 Phase 6：簡稱／台臺搜尋、日程倒數 .ics、6 校系／撞期防呆、管理員 CSV 拖曳批次匯入、專屬 SVG Logo 與圖示美化" },
             { time: "2026-12-27 00:23", event: "完成「趨勢與經驗」分頁、公開連結最後抓取時間與雙網站 GitHub Pages 上線" },
             { time: "2026-12-28 20:01", event: "完成 scraper/ 完整資料管線：抓取 JCTV 113～116 學年度共 2,692 筆官方簡章（UTF-8 BOM CSV + JSON）、建立 sync_brochures.py 與去識別化腳本" },
-            { time: "2026-12-28 23:42", event: "完成 100% 大改版：護眼松青嵐×米白紙感配色、手機底部 5 鍵 App 導覽列、2,692 筆真實官方簡章高速分頁載入與真實 113–116 趨勢圖、Vercel 雲端設定" },
-            { time: "2026-12-29 16:50", event: "完成 Impeccable 雙站設計健檢與打磨：重構簡章卡片閱讀層級、手機第一屏可折疊官方連結、修復趨勢圖動態格線、統一進度看板松青嵐主題＋手機底部導覽列與無障礙焦點細節" }
+            { time: "2026-12-29 17:25", event: "完成 Impeccable 雙站全面大改版：文青極簡墨藍配色、輕盈白底刊頭、純卡片大留白流、Logo 跨裝置完整不截斷（object-contain）與手機版防亂跳行排版" }
         ]
     },
     compliance: [
